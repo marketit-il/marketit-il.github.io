@@ -241,10 +241,11 @@ button,input{font-family:inherit}
 const MIT_URL = 'https://script.google.com/macros/s/AKfycbzWZYoR2gXtcpppYj-3VnpDTIFN873zyI8suohfxuHgTc67zhQ8XYsqgbKH041iaYwZ/exec';
 function mitVal(id) { const el = document.getElementById(id); return el ? (el.type === 'checkbox' ? el.checked : el.value.trim()) : ''; }
 function mitCheck(p) {
-  if (!mitVal(p + '-name')) return 'נא למלא שם מלא';
-  const mail = mitVal(p + '-mail'), phone = mitVal(p + '-phone');
-  if (!mail && !phone) return 'נא למלא מייל או טלפון, כדי שנוכל לחזור אליכם';
-  if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return 'כתובת המייל לא נראית תקינה';
+  const need = [['name', 'שם מלא'], ['role', 'תפקיד'], ['org', 'ארגון'], ['mail', 'מייל ארגוני'], ['phone', 'טלפון']];
+  const miss = need.filter((f) => !mitVal(p + '-' + f[0])).map((f) => f[1]);
+  if (miss.length) return 'כל השדות חובה. חסר: ' + miss.join(', ');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mitVal(p + '-mail'))) return 'כתובת המייל לא נראית תקינה';
+  if (mitVal(p + '-phone').replace(/\D/g, '').length < 9) return 'מספר הטלפון לא נראה תקין';
   if (!mitVal(p + '-ok')) return 'נא לסמן את תיבת האישור';
   return '';
 }
