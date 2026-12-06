@@ -192,7 +192,7 @@ class Component extends DCLogic {
           'איך להמשיך': { meet: 'פגישת ייעוץ של 30 דקות', call: 'שיחה קצרה', mail: 'מייל מקדים' }[mode],
           'שם מלא': mitVal('c-name'), 'תפקיד': mitVal('c-role'), 'ארגון': mitVal('c-org'),
           'מייל': mitVal('c-mail'), 'טלפון': mitVal('c-phone'),
-          'נציגה': repName || 'ללא (קישור כללי)', 'אישור יצירת קשר': 'כן', 'תאריך ושעה': mitNow()
+          'נציגה': repName || (rep === 'mituv' ? 'מטוב (קישור כללי של החברה)' : 'ללא (קישור כללי)'), 'אישור יצירת קשר': 'כן', 'תאריך ושעה': mitNow()
         }).then(() => {
           try { localStorage.setItem('mit-cart', '[]'); } catch (x) {}
           this.setState({ sent: true, busy: false });
