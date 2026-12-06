@@ -306,7 +306,7 @@ class Component extends DCLogic {
     const aisles = D.map((w, i) => ({
       num: w.code, name: w.name,
       style: 'flex: 0 0 auto; min-height: 56px; padding: 6px 12px; border-radius: 14px; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; cursor: pointer; ' + (i === sel ? 'background: ' + w.bg + '; color: ' + w.fg + '; border: 2px solid #111318' : 'background: #FFFFFF; color: #111318; border: 2px solid #D9DCE3'),
-      pick: () => this.setState({ sel: i })
+      pick: () => this.setState({ sel: i, goList: true })
     }));
     const cur = D[sel];
     const products = cur.sols.map((s, j) => {
