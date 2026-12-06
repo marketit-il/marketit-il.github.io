@@ -121,7 +121,7 @@ button,input{font-family:inherit}
 
 <section style="max-width: 1320px; margin: 0 auto; padding: 26px 24px 40px; display: flex; flex-direction: column; gap: 18px">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px">
-<h2 style="margin: 0; font-size: clamp(30px, 3.6vw, 46px); font-weight: 900; line-height: 1">{{current.num}} · {{current.name}}</h2>
+<h2 id="world-title" style="margin: 0; font-size: clamp(30px, 3.6vw, 46px); font-weight: 900; line-height: 1">{{current.num}} · {{current.name}}</h2>
 
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: start">
@@ -251,6 +251,15 @@ function mitSend(subject, fields) {
 function mitNow() { const d = new Date(); return d.toLocaleDateString('he-IL') + ' ' + d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }); }
 class Component extends DCLogic {
   componentDidUpdate() {
+    if (this.state && this.state.goList) {
+      this.state.goList = false;
+      const t = document.getElementById('world-title');
+      if (t) {
+        const hd = document.querySelector('header');
+        const off = (hd ? hd.offsetHeight : 0) + 16;
+        window.scrollTo({ top: t.getBoundingClientRect().top + window.scrollY - off, behavior: 'smooth' });
+      }
+    }
     const f = this.state && this.state.focus;
     if (f) {
       const el = document.getElementById(f);
@@ -289,7 +298,7 @@ class Component extends DCLogic {
         aria: 'עולם ' + w.name,
         codeSize: i === 0 ? 'clamp(26px, 3vw, 40px)' : (big ? '22px' : '17px'),
         nameSize: i === 0 ? '18px' : '14px',
-        pick: () => this.setState({ sel: i }),
+        pick: () => this.setState({ sel: i, goList: true }),
         style: spans[i] + '; position: relative; border: none; border-radius: 18px; padding: 14px; background: ' + w.bg + '; color: ' + w.fg + '; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; cursor: pointer; text-align: right; transition: transform .2s, box-shadow .2s; ' + (on ? 'transform: translateY(-4px); box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px #111318, 0 18px 30px rgba(17,19,24,0.22)' : 'box-shadow: 0 8px 18px rgba(17,19,24,0.10)'),
         dot: 'width: 12px; height: 12px; border-radius: 50%; border: 2px solid ' + w.fg + '; background: ' + (on ? w.fg : 'transparent')
       };
