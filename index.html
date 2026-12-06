@@ -27,6 +27,7 @@ button,input{font-family:inherit}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
 @media (max-width: 600px){.bento{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-template-rows:none !important}.bento>button{grid-column:span 1 !important;grid-row:span 1 !important;min-height:104px}.bento>button:first-child{grid-column:span 2 !important}}
 @keyframes beam{0%{top:4%}50%{top:90%}100%{top:4%}}
+@media (max-width: 600px){.share-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;flex-basis:100% !important}.share-grid>a{min-width:0;flex-direction:column;justify-content:center;gap:6px !important;padding:12px 6px !important;min-height:92px !important;text-align:center}.share-grid>a>span:last-child{font-size:14px !important;white-space:normal !important;overflow:visible !important}footer>div:first-child{padding:20px !important}}
 @media (prefers-reduced-motion: reduce){.beam{animation:none !important}}
 </style>
 
@@ -193,11 +194,11 @@ button,input{font-family:inherit}
 <b style="font-size: 28px; font-weight: 900; line-height: 1.1">מכירים מנהל IT שזה יעזור לו?</b>
 <span style="font-size: 16px; color: #3A3D46">שתפו את Market.IT בלחיצה.</span>
 </div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; flex: 1 1 420px; max-width: 560px" role="group" aria-label="שיתוף">
+<div class="share-grid" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; flex: 1 1 420px; max-width: 560px" role="group" aria-label="שיתוף">
 <sc-for list="{{shares}}" as="sh" hint-placeholder-count="6">
 <a href="{{sh.href}}" target="_blank" rel="noopener" aria-label="{{sh.aria}}" style="{{sh.style}}">
 <span style="{{sh.icon}}">{{sh.glyph}}</span>
-<span style="font-size: 15px; font-weight: 800">{{sh.label}}</span>
+<span style="font-size: 15px; font-weight: 800; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{sh.label}}</span>
 </a>
 </sc-for>
 </div>
