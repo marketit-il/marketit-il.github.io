@@ -92,6 +92,7 @@ button,input{font-family:inherit}
 <span>אני מאשר/ת שהפרטים יגיעו למטוב מכירות ולספקים של הפתרונות שבחרתי, רק כדי ליצור איתי קשר לגביהם. בלי רשימות תפוצה.</span>
 </label>
 <sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 14px; font-weight: 700; color: #C62828">{{err}}</span></sc-if>
+<div style="display: flex; align-items: center; gap: 12px; background: #E6FBF2; border: 2px solid #2EE6A8; border-radius: 16px; padding: 12px 14px; color: #0F3D2E"><span style="width: 40px; height: 40px; flex: 0 0 40px; border-radius: 12px; background: #111318; color: #2EE6A8; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg></span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><b style="font-size: 16px; font-weight: 900; color: #111318">בלי ספאם. בלי רשימות תפוצה.</b><span style="font-size: 14px; line-height: 1.4">הפרטים משמשים רק כדי לחזור אליך על מה שבחרת. זהו.</span></span></div>
 <button type="button" onClick="{{send}}" style="min-height: 58px; border-radius: 16px; border: none; background: #5B2EFF; color: #FFFFFF; font-size: 18px; font-weight: 900; cursor: pointer">{{sendLabel}}</button>
 </section>
 </sc-if>
@@ -151,7 +152,7 @@ class Component extends DCLogic {
     const repName = rep ? (rep in REPS ? REPS[rep] : decodeURIComponent(rep)) : '';
     let ids = [], info = {};
     try { ids = JSON.parse(localStorage.getItem('mit-cart') || '[]'); info = JSON.parse(localStorage.getItem('mit-cart-info') || '{}'); } catch (e) {}
-    const all = ids.filter((id) => info[id]).map((id) => ({ id, ...info[id], meta: [info[id].code, info[id].v, info[id].p].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(' · ') }));
+    const all = ids.filter((id) => info[id]).map((id) => ({ id, ...info[id], meta: info[id].code || '' }));
     const removed = st.removed || [];
     const list = all.filter((x) => removed.indexOf(x.id) < 0);
     const boxCss = (bg, k) => 'width: 26px; height: 32px; flex: 0 0 26px; border-radius: 3px; background: ' + bg + (k != null ? '; border: 2px solid #FFFFFF; margin-left: ' + (k ? '-8px' : '0') : '');
@@ -188,7 +189,7 @@ class Component extends DCLogic {
         const names = list.map((x) => x.title);
         mitSend('ליד חדש בנושא: ' + names.join(', '), {
           'סוג פנייה': 'בקשת מידע על פתרונות',
-          'פתרונות שנבחרו': list.map((x) => x.title + (x.v || x.p ? ' (' + [x.v ? 'יצרן: ' + x.v : '', x.p ? 'שותף: ' + x.p : ''].filter(Boolean).join(', ') + ')' : '')).join(' | '),
+          'פתרונות שנבחרו': list.map((x) => x.title).join(' | '),
           'איך להמשיך': { meet: 'פגישת ייעוץ של 30 דקות', call: 'שיחה קצרה', mail: 'מייל מקדים' }[mode],
           'שם מלא': mitVal('c-name'), 'תפקיד': mitVal('c-role'), 'ארגון': mitVal('c-org'),
           'מייל': mitVal('c-mail'), 'טלפון': mitVal('c-phone'),
