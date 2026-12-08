@@ -74,6 +74,7 @@ button,input{font-family:inherit}
 
 <section style="padding: 10px 16px 0; display: flex; flex-direction: column; gap: 10px">
 <h2 style="margin: 0; font-size: 21px; font-weight: 900">לאן לשלוח</h2>
+<span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: #F4F2FF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 800; color: #111318"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B2EFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>בלי ספאם · בלי רשימות תפוצה</span>
 <sc-if value="{{hasRep}}" hint-placeholder-val="{{ false }}">
 <div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 2px solid #5B2EFF; border-radius: 14px; padding: 10px 12px">
 <span style="width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: #5B2EFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 900">{{repInitial}}</span>
@@ -92,7 +93,6 @@ button,input{font-family:inherit}
 <span>אני מאשר/ת שהפרטים יגיעו למטוב מכירות ולספקים של הפתרונות שבחרתי, רק כדי ליצור איתי קשר לגביהם. בלי רשימות תפוצה.</span>
 </label>
 <sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 14px; font-weight: 700; color: #C62828">{{err}}</span></sc-if>
-<span style="align-self: center; display: inline-flex; align-items: center; gap: 8px; background: #F4F2FF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 800; color: #111318"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B2EFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>בלי ספאם · בלי רשימות תפוצה</span>
 <button type="button" onClick="{{send}}" style="min-height: 58px; border-radius: 16px; border: none; background: #5B2EFF; color: #FFFFFF; font-size: 18px; font-weight: 900; cursor: pointer">{{sendLabel}}</button>
 </section>
 </sc-if>
