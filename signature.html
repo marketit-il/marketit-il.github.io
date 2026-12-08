@@ -20,11 +20,11 @@ input,select{height:46px;border:2px solid #D9DCE3;border-radius:12px;padding:0 1
 <h1>חתימת מייל עם באנר Market.IT</h1>
 <p class="s">ממלאים פרטים, לוחצים "העתקת החתימה", ומדביקים בהגדרות החתימה של המייל.</p>
 <div class="card"><div class="grid">
-<label>שם מלא<input id="n" value="שירלי כהן"></label>
-<label>תפקיד<input id="r" value="מנהלת לקוחות"></label>
-<label>טלפון<input id="ph" dir="ltr" value="050-0000000"></label>
+<label>שם מלא<input id="n" placeholder="השם שלך"></label>
+<label>תפקיד<input id="r" placeholder="למשל: מנהלת לקוחות"></label>
+<label>טלפון<input id="ph" dir="ltr" placeholder="050-0000000"></label>
 <label>מי את? (בשביל הקישור האישי)<select id="rep">
-<option value="">כללי (בלי שם)</option><option value="hagit">חגית</option><option value="pinzi">פינצי</option><option value="shirli" selected>שירלי</option><option value="edna">עדנה</option><option value="mazi">מזי</option><option value="talya">טליה</option>
+<option value="">כללי (בלי שם)</option><option value="hagit">חגית</option><option value="pinzi">פינצי</option><option value="shirli">שירלי</option><option value="edna">עדנה</option><option value="mazi">מזי</option><option value="talya">טליה</option>
 </select></label>
 </div></div>
 <div class="card"><b style="display:block;margin-bottom:12px">כך זה ייראה:</b><div id="sig"></div>
@@ -40,7 +40,7 @@ input,select{height:46px;border:2px solid #D9DCE3;border-radius:12px;padding:0 1
 var BASE='https://marketit-il.github.io/';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function build(){
-  var n=esc(document.getElementById('n').value.trim()),r=esc(document.getElementById('r').value.trim()),ph=esc(document.getElementById('ph').value.trim()),rep=document.getElementById('rep').value;
+  var n=esc(document.getElementById('n').value.trim()||'השם שלך'),r=esc(document.getElementById('r').value.trim()),ph=esc(document.getElementById('ph').value.trim()),rep=document.getElementById('rep').value;
   var url=BASE+(rep?'?rep='+rep:'');
   return '<table dir="rtl" cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,sans-serif;color:#111318;direction:rtl;text-align:right">'+
    '<tr><td style="padding:0 0 2px;font-size:16px;font-weight:bold;color:#111318">'+n+'</td></tr>'+
