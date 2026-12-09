@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Market.IT · דוח תנועה</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+Hebrew:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink:#111318; --muted:#5C6270; --line:#E6E8EE; --bg:#F6F7FA; --card:#FFFFFF; --brand:#5B2EFF; --brand-soft:#EEE9FF; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:'Noto Sans Hebrew', system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:1100px; margin:0 auto; padding:24px 18px 60px; }
+  header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:20px; }
+  .logo { font-family:'Archivo Black', sans-serif; font-size:26px; direction:ltr; display:flex; align-items:center; line-height:1; }
+  .logo img { width:.42em; height:.42em; margin:0 .06em; }
+  h1 { font-size:18px; margin:4px 0 0; color:var(--muted); font-weight:600; }
+  .ranges { display:flex; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:999px; padding:4px; }
+  .ranges button { border:0; background:none; font:inherit; font-weight:700; font-size:14px; padding:7px 14px; border-radius:999px; cursor:pointer; color:var(--muted); }
+  .ranges button[aria-pressed="true"] { background:var(--brand); color:#fff; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); gap:12px; margin-bottom:16px; }
+  .tile { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:16px 18px; }
+  .tile .n { font-size:32px; font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums; }
+  .tile .l { font-size:14px; color:var(--muted); font-weight:600; margin-top:4px; }
+  .tile .s { font-size:12px; color:var(--muted); margin-top:2px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:18px; position:relative; }
+  .card.wide { grid-column:1 / -1; }
+  .card h2 { font-size:16px; margin:0 0 4px; }
+  .card .sub { font-size:13px; color:var(--muted); margin:0 0 14px; }
+  .chart { position:relative; height:200px; display:flex; align-items:flex-end; gap:2px; border-bottom:1px solid var(--line); direction:ltr; }
+  .col { flex:1; height:100%; display:flex; align-items:flex-end; cursor:default; }
+  .col i { display:block; width:100%; max-width:22px; margin:0 auto; background:var(--brand); border-radius:4px 4px 0 0; min-height:0; }
+  .col:hover i { background:#3F17D9; }
+  .xaxis { display:flex; justify-content:space-between; font-size:12px; color:var(--muted); margin-top:6px; direction:ltr; }
+  .tip { position:absolute; pointer-events:none; background:var(--ink); color:#fff; font-size:13px; padding:6px 10px; border-radius:8px; white-space:nowrap; transform:translate(-50%, -110%); display:none; z-index:5; }
+  .bars { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+  .bars li { display:grid; grid-template-columns:minmax(90px, 40%) 1fr 36px; align-items:center; gap:10px; font-size:14px; }
+  .bars .k { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .bars .track { height:10px; background:var(--bg); border-radius:4px; overflow:hidden; }
+  .bars .fill, .step .fill { display:block; } .bars .track, .step .track { display:block; }
+  .bars .fill { height:100%; background:var(--brand); border-radius:4px; }
+  .bars .v { text-align:left; font-weight:700; font-variant-numeric:tabular-nums; }
+  .empty { color:var(--muted); font-size:14px; padding:6px 0; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:right; padding:9px 8px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  td.num, th.num { text-align:left; font-variant-numeric:tabular-nums; }
+  td.num { font-weight:700; }
+  .funnel { display:flex; flex-direction:column; gap:10px; }
+  .step { display:grid; grid-template-columns:150px 1fr 60px; gap:10px; align-items:center; font-size:14px; }
+  .step .track { height:22px; background:var(--bg); border-radius:4px; overflow:hidden; }
+  .step .fill { height:100%; background:var(--brand); border-radius:4px; }
+  .step .v { text-align:left; font-weight:800; font-variant-numeric:tabular-nums; }
+  .msg { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:28px; text-align:center; font-size:16px; line-height:1.6; }
+  .msg b { display:block; font-size:20px; margin-bottom:6px; }
+  details.tbl { margin-top:12px; font-size:13px; }
+  details.tbl summary { cursor:pointer; color:var(--brand); font-weight:700; }
+  .foot { margin-top:22px; font-size:12px; color:var(--muted); text-align:center; }
+  @media (max-width:560px) { .step { grid-template-columns:110px 1fr 44px; } .tile .n { font-size:26px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="logo">Market<img src="mituv-mark.svg" alt="">IT</div>
+      <h1>דוח תנועה · מי נכנס, מה עניין ומה הביא לידים</h1>
+    </div>
+    <div class="ranges" role="group" aria-label="טווח ימים">
+      <button data-d="1">היום</button>
+      <button data-d="7">7 ימים</button>
+      <button data-d="30">30 ימים</button>
+      <button data-d="90">90 ימים</button>
+    </div>
+  </header>
+  <div id="app"><div class="msg">טוען נתונים…</div></div>
+  <div class="foot">המדידה אנונימית: בלי עוגיות ובלי פרטים אישיים. כניסות של הצוות (שפתחו פעם אחת עם ‎?me=1) לא נספרות.</div>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+(function () {
+  var URL_ = 'https://script.google.com/macros/s/AKfycbzWZYoR2gXtcpppYj-3VnpDTIFN873zyI8suohfxuHgTc67zhQ8XYsqgbKH041iaYwZ/exec';
+  var key = (location.hash.match(/k=([^&]+)/) || [])[1] || '';
+  if (key) { try { localStorage.setItem('mit-report-k', key); } catch (e) {} }
+  else { try { key = localStorage.getItem('mit-report-k') || ''; } catch (e) {} }
+  var days = 7;
+  var app = document.getElementById('app'), tip = document.getElementById('tip');
+  var btns = document.querySelectorAll('.ranges button');
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function fmt(n) { return Number(n || 0).toLocaleString('he-IL'); }
+  function dur(s) { s = Math.round(s || 0); if (s < 60) return s + ' שנ׳'; var m = Math.floor(s / 60), r = s % 60; return m + ':' + (r < 10 ? '0' : '') + r + ' דק׳'; }
+  function pct(a, b) { return b ? Math.round(a / b * 100) + '%' : '—'; }
+
+  var DEV = { mobile: 'נייד', desktop: 'מחשב', tablet: 'טאבלט' };
+
+  function bars(list, label) {
+    if (!list || !list.length) return '<div class="empty">' + (label || 'עוד אין נתונים') + '</div>';
+    var max = Math.max.apply(null, list.map(function (x) { return x.n; })) || 1;
+    return '<ul class="bars">' + list.slice(0, 10).map(function (x) {
+      return '<li title="' + esc(x.k) + ': ' + fmt(x.n) + '"><span class="k">' + esc(x.k) + '</span><span class="track"><span class="fill" style="width:' + (x.n / max * 100) + '%"></span></span><span class="v">' + fmt(x.n) + '</span></li>';
+    }).join('') + '</ul>';
+  }
+  function card(title, sub, body, wide) {
+    return '<section class="card' + (wide ? ' wide' : '') + '"><h2>' + title + '</h2>' + (sub ? '<p class="sub">' + sub + '</p>' : '') + body + '</section>';
+  }
+  function tile(n, l, s) { return '<div class="tile"><div class="n">' + n + '</div><div class="l">' + l + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; }
+
+  function render(d) {
+    var h = '<div class="tiles">' +
+      tile(fmt(d.visits), 'ביקורים', fmt(d.views) + ' צפיות בדפים') +
+      tile(fmt(d.people), 'אנשים שונים', 'לפי מכשיר') +
+      tile(dur(d.avgTime), 'זמן שהייה ממוצע', 'לביקור') +
+      tile(fmt(d.likes), 'לחיצות "מעניין אותי"') +
+      tile(fmt(d.shareTotal), 'שיתופים') +
+      tile(fmt(d.leads), 'לידים', 'יחס המרה ' + pct(d.leads, d.visits)) +
+      '</div><div class="grid">';
+
+    var daily = d.daily || [], max = Math.max.apply(null, daily.map(function (x) { return x.visits; }).concat([1]));
+    var chart = '<div class="chart" id="chart">' + daily.map(function (x, i) {
+      return '<div class="col" data-i="' + i + '"><i style="height:' + (x.visits / max * 100) + '%"></i></div>';
+    }).join('') + '</div>' +
+      (daily.length ? '<div class="xaxis"><span>' + daily[0].day.slice(5).split('-').reverse().join('/') + '</span><span>' + daily[daily.length - 1].day.slice(5).split('-').reverse().join('/') + '</span></div>' : '') +
+      '<details class="tbl"><summary>הצגה כטבלה</summary><table><tr><th>יום</th><th class="num">ביקורים</th></tr>' +
+      daily.slice().reverse().map(function (x) { return '<tr><td>' + x.day.split('-').reverse().join('/') + '</td><td class="num">' + fmt(x.visits) + '</td></tr>'; }).join('') + '</table></details>';
+    h += card('ביקורים לפי יום', 'מעבר עם העכבר על עמודה מציג את המספר', chart, true);
+
+    var reps = d.reps || [];
+    var repT = reps.length ? '<table><tr><th>נציגה</th><th class="num">ביקורים</th><th class="num">אנשים</th><th class="num">מעניין אותי</th><th class="num">לידים</th></tr>' +
+      reps.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td class="num">' + fmt(r.visits) + '</td><td class="num">' + fmt(r.people) + '</td><td class="num">' + fmt(r.likes) + '</td><td class="num">' + fmt(r.leads) + '</td></tr>'; }).join('') + '</table>'
+      : '<div class="empty">עוד אין נתונים</div>';
+    h += card('לפי נציגה', 'לפי הקישור האישי שממנו נכנסו', repT);
+
+    var steps = [['נכנסו לאתר', d.visits], ['לחצו "מעניין אותי"', d.likes], ['עברו לדף הבקשה', d.requestViews], ['שלחו פנייה (ליד)', d.leads]];
+    var fmax = Math.max(d.visits || 0, 1);
+    h += card('המשפך', 'מכניסה ועד ליד', '<div class="funnel">' + steps.map(function (s) {
+      return '<div class="step"><span>' + s[0] + '</span><span class="track"><span class="fill" style="width:' + Math.min(100, s[1] / fmax * 100) + '%"></span></span><span class="v">' + fmt(s[1]) + '</span></div>';
+    }).join('') + '</div><p class="sub" style="margin:12px 0 0">פתחו את חלון "לא מצאת": ' + fmt(d.askOpen) + '</p>');
+
+    h += card('הפתרונות שהכי עניינו', 'לחיצות "מעניין אותי"', bars(d.liked));
+    h += card('עולמות שנלחצו', '', bars(d.worlds));
+    h += card('מה חיפשו', '', bars(d.searches));
+    h += card('חיפושים בלי תוצאות', 'רעיונות לפתרונות שכדאי להוסיף', bars(d.emptySearches, 'אין – כל החיפושים מצאו משהו'));
+    h += card('איך שיתפו', '', bars(d.shares));
+    h += card('"מידע נוסף" נפתח על', '', bars(d.more));
+    h += card('מכשירים', '', bars((d.devices || []).map(function (x) { return { k: DEV[x.k] || x.k, n: x.n }; })));
+    h += card('הגיעו מ…', 'האתר שממנו לחצו על הקישור (וואטסאפ ומייל לרוב לא מופיעים)', bars(d.refs, 'רוב הכניסות ישירות מקישור'));
+    h += '</div>';
+    app.innerHTML = h;
+
+    var ch = document.getElementById('chart');
+    if (ch) {
+      ch.addEventListener('mousemove', function (e) {
+        var c = e.target.closest('.col'); if (!c) { tip.style.display = 'none'; return; }
+        var x = daily[+c.dataset.i], r = c.getBoundingClientRect();
+        tip.textContent = x.day.split('-').reverse().join('/') + ' · ' + fmt(x.visits) + ' ביקורים';
+        tip.style.left = (r.left + r.width / 2 + window.scrollX) + 'px';
+        tip.style.top = (r.bottom - (x.visits / max) * r.height + window.scrollY - 4) + 'px';
+        tip.style.display = 'block';
+      });
+      ch.addEventListener('mouseleave', function () { tip.style.display = 'none'; });
+    }
+  }
+
+  function load() {
+    btns.forEach(function (b) { b.setAttribute('aria-pressed', +b.dataset.d === days ? 'true' : 'false'); });
+    if (!key) { app.innerHTML = '<div class="msg"><b>חסר קוד גישה</b>יש לפתוח את הדוח מהקישור המלא שנשלח במייל.</div>'; return; }
+    app.innerHTML = '<div class="msg">טוען נתונים…</div>';
+    fetch(URL_ + '?key=' + encodeURIComponent(key) + '&days=' + days)
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok) throw new Error(d && d.error);
+        render(d);
+      })
+      .catch(function (e) {
+        app.innerHTML = '<div class="msg"><b>לא הצלחתי לטעון את הנתונים</b>' +
+          (String(e && e.message) === 'key' ? 'קוד הגישה לא תקין. יש לפתוח מהקישור המלא.' : 'כנראה שהסקריפט בגוגל עוד לא עודכן לגרסה החדשה, או שאין חיבור. נסו לרענן בעוד רגע.') + '</div>';
+      });
+  }
+  btns.forEach(function (b) { b.addEventListener('click', function () { days = +b.dataset.d; load(); }); });
+  load();
+})();
+</script>
+</body>
+</html>
