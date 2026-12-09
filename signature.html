@@ -23,8 +23,6 @@ h1{font-size:30px;margin:0 0 6px}p.s{margin:0 0 22px;color:#3A3D46;font-size:16p
 <div class="card">
 <div class="lbl">מי את?</div>
 <div class="chips" id="who"></div>
-<div class="lbl">איזה עיצוב?</div>
-<div class="chips" id="sty"><button data-v="b">כרטיס קומפקטי</button><button data-v="a">באנר רחב</button></div>
 <div class="lbl">כך זה ייראה:</div>
 <div id="sig"></div>
 <button class="btn" id="copy">העתקת החתימה</button><div class="ok" id="ok">הועתק ✓ עכשיו מדביקים בהגדרות החתימה</div>
@@ -39,15 +37,14 @@ h1{font-size:30px;margin:0 0 6px}p.s{margin:0 0 22px;color:#3A3D46;font-size:16p
 <script>
 var BASE='https://marketit-il.github.io/';
 var P={edna:['עדנה','055-5173441','03-7108208','edna@mituvforsales.co.il'],hagit:['חגית','055-5172230','03-7108202','hagit@mituvforsales.co.il'],pinzi:['פינצי','055-5172813','03-7108209','pinchi@mituvforsales.co.il'],shirli:['שירלי','055-5174368','03-7108210','shirly@mituvforsales.co.il'],talya:['טליה','052-7810099','','talya@mituvforsales.co.il']};
-var who='edna',sty='b';
+var who='edna',sty='a';
 var W=document.getElementById('who');Object.keys(P).forEach(function(k){var b=document.createElement('button');b.textContent=P[k][0];b.dataset.v=k;W.appendChild(b)});
-function mark(){[].forEach.call(document.querySelectorAll('#who button'),function(b){b.classList.toggle('on',b.dataset.v===who)});[].forEach.call(document.querySelectorAll('#sty button'),function(b){b.classList.toggle('on',b.dataset.v===sty)})}
+function mark(){[].forEach.call(document.querySelectorAll('#who button'),function(b){b.classList.toggle('on',b.dataset.v===who)});}
 function build(){var p=P[who];var alt=p[0]+' | מטוב מכירות | נייד '+p[1]+(p[2]?' | משרד '+p[2]:'')+' | '+p[3]+' | Market.IT';
  var w=600,h=sty==='a'?280:150;
  return '<a href="'+BASE+'?rep='+who+'" target="_blank" style="text-decoration:none"><img src="'+BASE+'sig/sig-'+sty+'-'+who+'.png" width="'+w+'" height="'+h+'" alt="'+alt+'" style="display:block;width:'+w+'px;max-width:100%;height:auto;border:0"></a>';}
 function render(){document.getElementById('sig').innerHTML=build();document.getElementById('ok').style.display='none';mark()}
 W.addEventListener('click',function(e){if(e.target.dataset.v){who=e.target.dataset.v;render()}});
-document.getElementById('sty').addEventListener('click',function(e){if(e.target.dataset.v){sty=e.target.dataset.v;render()}});
 document.getElementById('copy').addEventListener('click',function(){
   var html=build();function done(){document.getElementById('ok').style.display='block'}
   function fallback(){var d=document.getElementById('sig');var rg=document.createRange();rg.selectNodeContents(d);var s=getSelection();s.removeAllRanges();s.addRange(rg);document.execCommand('copy');s.removeAllRanges();done()}
