@@ -9,55 +9,49 @@
 .w{max-width:760px;margin:0 auto;padding:28px 18px 60px}
 h1{font-size:30px;margin:0 0 6px}p.s{margin:0 0 22px;color:#3A3D46;font-size:16px}
 .card{background:#fff;border-radius:20px;padding:20px;margin-bottom:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:14px}
-input,select{height:46px;border:2px solid #D9DCE3;border-radius:12px;padding:0 12px;font-size:16px;font-family:inherit;background:#fff}
-.btn{min-height:52px;width:100%;border:none;border-radius:14px;background:#5B2EFF;color:#fff;font-size:17px;font-weight:800;cursor:pointer;margin-top:14px}
+.lbl{font-weight:800;font-size:15px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chips button{min-height:46px;padding:0 18px;border-radius:999px;border:2px solid #D9DCE3;background:#fff;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+.chips button.on{background:#111318;border-color:#111318;color:#fff}
+#sig img{display:block;width:100%;max-width:600px;height:auto}
+.btn{min-height:54px;width:100%;border:none;border-radius:14px;background:#5B2EFF;color:#fff;font-size:17px;font-weight:800;cursor:pointer;margin-top:16px;font-family:inherit}
 .ok{display:none;margin-top:10px;font-weight:800;color:#5B2EFF;text-align:center}
 .steps{font-size:15px;line-height:1.7;color:#3A3D46;margin:0;padding-right:20px}
-@media (max-width:600px){.grid{grid-template-columns:1fr}}
 </style></head><body><div class="w">
-<h1>חתימת מייל עם באנר Market.IT</h1>
-<p class="s">ממלאים פרטים, לוחצים "העתקת החתימה", ומדביקים בהגדרות החתימה של המייל.</p>
-<div class="card"><div class="grid">
-<label>שם מלא<input id="n" placeholder="השם שלך"></label>
-<label>תפקיד<input id="r" placeholder="למשל: מנהלת לקוחות"></label>
-<label>טלפון<input id="ph" dir="ltr" placeholder="050-0000000"></label>
-<label>מי את? (בשביל הקישור האישי)<select id="rep">
-<option value="">כללי (בלי שם)</option><option value="hagit">חגית</option><option value="pinzi">פינצי</option><option value="shirli">שירלי</option><option value="edna">עדנה</option><option value="mazi">מזי</option><option value="talya">טליה</option>
-</select></label>
-</div></div>
-<div class="card"><b style="display:block;margin-bottom:12px">כך זה ייראה:</b><div id="sig"></div>
-<button class="btn" id="copy">העתקת החתימה</button><div class="ok" id="ok">הועתק ✓ עכשיו מדביקים בהגדרות החתימה</div></div>
+<h1>חתימת מייל · Market.IT</h1>
+<p class="s">בוחרות את השם שלך, לוחצות "העתקת החתימה", ומדביקות בהגדרות החתימה של המייל.</p>
+<div class="card">
+<div class="lbl">מי את?</div>
+<div class="chips" id="who"></div>
+<div class="lbl">איזה עיצוב?</div>
+<div class="chips" id="sty"><button data-v="b">כרטיס קומפקטי</button><button data-v="a">באנר רחב</button></div>
+<div class="lbl">כך זה ייראה:</div>
+<div id="sig"></div>
+<button class="btn" id="copy">העתקת החתימה</button><div class="ok" id="ok">הועתק ✓ עכשיו מדביקים בהגדרות החתימה</div>
+</div>
 <div class="card"><b>איך מוסיפים?</b>
 <ol class="steps">
 <li><b>Outlook:</b> קובץ ← אפשרויות ← דואר ← חתימות ← חדש ← מדביקים (Ctrl+V) ← אישור.</li>
-<li><b>Outlook באתר / חדש:</b> הגדרות (גלגל שיניים) ← חשבון ← חתימות ← מדביקים ← שמירה.</li>
+<li><b>Outlook באתר / Outlook החדש:</b> הגדרות (גלגל שיניים) ← חשבון ← חתימות ← מדביקים ← שמירה.</li>
 <li><b>Gmail:</b> הגדרות ← הצגת כל ההגדרות ← כללי ← חתימה ← יצירת חדשה ← מדביקים ← שמירת שינויים (למטה בדף).</li>
 </ol></div>
 </div>
 <script>
 var BASE='https://marketit-il.github.io/';
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function build(){
-  var n=esc(document.getElementById('n').value.trim()||'השם שלך'),r=esc(document.getElementById('r').value.trim()),ph=esc(document.getElementById('ph').value.trim()),rep=document.getElementById('rep').value;
-  var url=BASE+(rep?'?rep='+rep:'');
-  return '<table dir="rtl" cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,sans-serif;color:#111318;direction:rtl;text-align:right">'+
-   '<tr><td style="padding:0 0 2px;font-size:16px;font-weight:bold;color:#111318">'+n+'</td></tr>'+
-   (r?'<tr><td style="padding:0 0 2px;font-size:14px;color:#3A3D46">'+r+' | מטוב מכירות</td></tr>':'<tr><td style="padding:0 0 2px;font-size:14px;color:#3A3D46">מטוב מכירות</td></tr>')+
-   (ph?'<tr><td style="padding:0 0 10px;font-size:14px;color:#3A3D46" dir="ltr" align="right">'+ph+'</td></tr>':'')+
-   '<tr><td><a href="'+url+'" target="_blank" style="text-decoration:none"><img src="'+BASE+'sig-banner.png" width="600" height="150" alt="Market.IT – כל פתרונות ה-IT לארגון, במקום אחד" style="display:block;width:100%;max-width:600px;height:auto;border:0;border-radius:12px"></a></td></tr>'+
-   '</table>';
-}
-function render(){document.getElementById('sig').innerHTML=build();document.getElementById('ok').style.display='none'}
-['n','r','ph','rep'].forEach(function(id){document.getElementById(id).addEventListener('input',render)});
+var P={edna:['עדנה','055-5173441','03-7108208','edna@mituvforsales.co.il'],hagit:['חגית','055-5172230','03-7108202','hagit@mituvforsales.co.il'],pinzi:['פינצי','055-5172813','03-7108209','pinchi@mituvforsales.co.il'],shirli:['שירלי','055-5174368','03-7108210','shirly@mituvforsales.co.il'],talya:['טליה','052-7810099','','talya@mituvforsales.co.il']};
+var who='edna',sty='b';
+var W=document.getElementById('who');Object.keys(P).forEach(function(k){var b=document.createElement('button');b.textContent=P[k][0];b.dataset.v=k;W.appendChild(b)});
+function mark(){[].forEach.call(document.querySelectorAll('#who button'),function(b){b.classList.toggle('on',b.dataset.v===who)});[].forEach.call(document.querySelectorAll('#sty button'),function(b){b.classList.toggle('on',b.dataset.v===sty)})}
+function build(){var p=P[who];var alt=p[0]+' | מטוב מכירות | נייד '+p[1]+(p[2]?' | משרד '+p[2]:'')+' | '+p[3]+' | Market.IT';
+ var w=600,h=sty==='a'?280:150;
+ return '<a href="'+BASE+'?rep='+who+'" target="_blank" style="text-decoration:none"><img src="'+BASE+'sig/sig-'+sty+'-'+who+'.png" width="'+w+'" height="'+h+'" alt="'+alt+'" style="display:block;width:'+w+'px;max-width:100%;height:auto;border:0"></a>';}
+function render(){document.getElementById('sig').innerHTML=build();document.getElementById('ok').style.display='none';mark()}
+W.addEventListener('click',function(e){if(e.target.dataset.v){who=e.target.dataset.v;render()}});
+document.getElementById('sty').addEventListener('click',function(e){if(e.target.dataset.v){sty=e.target.dataset.v;render()}});
 document.getElementById('copy').addEventListener('click',function(){
-  var html=build();
+  var html=build();function done(){document.getElementById('ok').style.display='block'}
   function fallback(){var d=document.getElementById('sig');var rg=document.createRange();rg.selectNodeContents(d);var s=getSelection();s.removeAllRanges();s.addRange(rg);document.execCommand('copy');s.removeAllRanges();done()}
-  function done(){document.getElementById('ok').style.display='block'}
-  try{ if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){
-    navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([document.getElementById('sig').innerText],{type:'text/plain'})})]).then(done,fallback);
-  } else fallback(); }catch(e){fallback()}
+  try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([BASE+'?rep='+who],{type:'text/plain'})})]).then(done,fallback)}else fallback()}catch(e){fallback()}
 });
 render();
 </script></body></html>
