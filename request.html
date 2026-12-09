@@ -39,7 +39,7 @@ button,input{font-family:inherit}
 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
 חזרה לעולמות
 </a>
-<a href="https://www.mituvforsales.co.il/" target="_blank" rel="noopener" title="מבית מטוב מכירות" aria-label="Market.IT · מבית מטוב מכירות (נפתח באתר מטוב)" style="font-family: 'Archivo Black', sans-serif; font-size: 18px; direction: ltr; display: flex; align-items: center; line-height: 1; color: inherit; text-decoration: none">Market<img src="mituv-mark.svg" alt="" aria-hidden="true" style="width: 11px; height: 11px; margin: 0 2px; align-self: center; transform: translateY(-0.04em)">IT</a>
+<a href="https://www.mituvforsales.co.il/" target="_blank" rel="noopener" title="מבית מיטוב מכירות" aria-label="Market.IT · מבית מיטוב מכירות (נפתח באתר מיטוב)" style="font-family: 'Archivo Black', sans-serif; font-size: 18px; direction: ltr; display: flex; align-items: center; line-height: 1; color: inherit; text-decoration: none">Market<img src="mituv-mark.svg" alt="" aria-hidden="true" style="width: 11px; height: 11px; margin: 0 2px; align-self: center; transform: translateY(-0.04em)">IT</a>
 </div>
 
 <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
@@ -90,7 +90,7 @@ button,input{font-family:inherit}
 </div>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #3A3D46; min-height: 44px">
 <input id="c-ok" type="checkbox" style="width: 22px; height: 22px; margin: 1px 0 0; flex: 0 0 22px; accent-color: #5B2EFF">
-<span>אני מאשר/ת שהפרטים יגיעו למטוב מכירות ולספקים של הפתרונות שבחרתי, רק כדי ליצור איתי קשר לגביהם. בלי רשימות תפוצה.</span>
+<span>אני מאשר/ת שהפרטים יגיעו למיטוב מכירות ולספקים של הפתרונות שבחרתי, רק כדי ליצור איתי קשר לגביהם. בלי רשימות תפוצה.</span>
 </label>
 <sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 14px; font-weight: 700; color: #C62828">{{err}}</span></sc-if>
 <button type="button" onClick="{{send}}" style="min-height: 58px; border-radius: 16px; border: none; background: #5B2EFF; color: #FFFFFF; font-size: 18px; font-weight: 900; cursor: pointer">{{sendLabel}}</button>
@@ -193,7 +193,7 @@ class Component extends DCLogic {
           'איך להמשיך': { meet: 'פגישת ייעוץ של 30 דקות', call: 'שיחה קצרה', mail: 'מייל מקדים' }[mode],
           'שם מלא': mitVal('c-name'), 'תפקיד': mitVal('c-role'), 'ארגון': mitVal('c-org'),
           'מייל': mitVal('c-mail'), 'טלפון': mitVal('c-phone'),
-          'נציגה': repName || (rep === 'mituv' ? 'מטוב (קישור כללי של החברה)' : 'ללא (קישור כללי)'), 'אישור יצירת קשר': 'כן', 'תאריך ושעה': mitNow()
+          'נציגה': repName || (rep === 'mituv' ? 'מיטוב (קישור כללי של החברה)' : 'ללא (קישור כללי)'), 'אישור יצירת קשר': 'כן', 'תאריך ושעה': mitNow()
         }).then(() => {
           try { localStorage.setItem('mit-cart', '[]'); } catch (x) {}
           this.setState({ sent: true, busy: false });
