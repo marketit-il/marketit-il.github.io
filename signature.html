@@ -41,8 +41,8 @@ var who='edna',sty='a';
 var W=document.getElementById('who');Object.keys(P).forEach(function(k){var b=document.createElement('button');b.textContent=P[k][0].split(' ')[0];b.dataset.v=k;W.appendChild(b)});
 function mark(){[].forEach.call(document.querySelectorAll('#who button'),function(b){b.classList.toggle('on',b.dataset.v===who)});}
 function build(){var p=P[who];var alt=p[0]+' | מיטוב מכירות | נייד '+p[1]+(p[2]?' | משרד '+p[2]:'')+' | '+p[3]+' | Market.IT';
- var w=600,h=sty==='a'?280:150;
- return '<a href="'+BASE+'?rep='+who+'" target="_blank" style="text-decoration:none"><img src="'+BASE+'sig/sig-'+sty+'-'+who+'.png?v=2" width="'+w+'" height="'+h+'" alt="'+alt+'" style="display:block;width:'+w+'px;max-width:100%;height:auto;border:0"></a>';}
+ var w=600,h=sty==='a'?255:150;
+ return '<a href="'+BASE+'?rep='+who+'" target="_blank" style="text-decoration:none"><img src="'+BASE+'sig/sig-'+sty+'-'+who+'.png?v=3" width="'+w+'" height="'+h+'" alt="'+alt+'" style="display:block;width:'+w+'px;max-width:100%;height:auto;border:0"></a>';}
 function render(){document.getElementById('sig').innerHTML=build();document.getElementById('ok').style.display='none';mark()}
 W.addEventListener('click',function(e){if(e.target.dataset.v){who=e.target.dataset.v;render()}});
 document.getElementById('copy').addEventListener('click',function(){
