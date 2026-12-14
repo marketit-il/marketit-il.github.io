@@ -45,7 +45,7 @@ button,input{font-family:inherit}
 <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
 <section style="margin: 0 14px; background: #FFFFFF; padding: 18px 16px 26px; display: flex; flex-direction: column; gap: 10px; border-radius: 22px">
 <div style="display: flex; justify-content: space-between; align-items: baseline">
-<h1 style="margin: 0; font-size: 32px; font-weight: 900">הבחירה שלך</h1>
+<h1 style="margin: 0; font-size: 26px; font-weight: 900; line-height: 1.15">הפתרונות שמעניינים אותך</h1>
 <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5A5E6A; direction: ltr">{{today}}</span>
 </div>
 <sc-for list="{{items}}" as="it" hint-placeholder-count="3">
@@ -62,32 +62,13 @@ button,input{font-family:inherit}
 
 </section>
 
-<section style="padding: 6px 16px 0; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 21px; font-weight: 900">איך נוח לכם להמשיך?</h2>
-<sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
-<button type="button" data-ev="mode" data-d="{{m.label}}" onClick="{{m.pick}}" style="{{m.style}}">
-<span style="{{m.radio}}"></span>
-<b style="font-size: 16px; text-align: right">{{m.label}}</b>
-</button>
-</sc-for>
-</section>
 
 <section style="padding: 10px 16px 0; display: flex; flex-direction: column; gap: 10px">
-<h2 style="margin: 0; font-size: 21px; font-weight: 900">לאן לשלוח</h2>
+<h2 style="margin: 0; font-size: 21px; font-weight: 900">לאן לחזור אליך</h2>
 <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: #F4F2FF; border-radius: 999px; padding: 7px 14px; font-size: 14px; font-weight: 800; color: #111318"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#5B2EFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>בלי ספאם · בלי רשימות תפוצה</span>
-<sc-if value="{{hasRep}}" hint-placeholder-val="{{ false }}">
-<div style="display: flex; align-items: center; gap: 10px; background: #FFFFFF; border: 2px solid #5B2EFF; border-radius: 14px; padding: 10px 12px">
-<span style="width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%; background: #5B2EFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 900">{{repInitial}}</span>
-<span style="font-size: 15px"><b>{{repName}}</b> מהצוות שלנו תטפל בבקשה שלך</span>
-</div>
-</sc-if>
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="c-name" style="font-size: 14px; font-weight: 700">שם מלא</label><input id="c-name" type="text" autocomplete="name" style="height: 50px; border: 2px solid #D9DCE3; border-radius: 14px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #111318"></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><label for="c-role" style="font-size: 14px; font-weight: 700">תפקיד</label><input id="c-role" type="text" autocomplete="organization-title" style="height: 50px; border: 2px solid #D9DCE3; border-radius: 14px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #111318"></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="c-mail" style="font-size: 14px; font-weight: 700">מייל ארגוני</label><input id="c-mail" type="email" autocomplete="email" dir="ltr" style="height: 50px; border: 2px solid #D9DCE3; border-radius: 14px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #111318"></div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="c-phone" style="font-size: 14px; font-weight: 700">טלפון</label><input id="c-phone" type="tel" autocomplete="tel" dir="ltr" style="height: 50px; border: 2px solid #D9DCE3; border-radius: 14px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #111318"></div>
-<div style="display: flex; flex-direction: column; gap: 4px"><label for="c-org" style="font-size: 14px; font-weight: 700">ארגון</label><input id="c-org" type="text" autocomplete="organization" style="height: 50px; border: 2px solid #D9DCE3; border-radius: 14px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #111318"></div>
-</div>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #3A3D46; min-height: 44px">
 <input id="c-ok" type="checkbox" style="width: 22px; height: 22px; margin: 1px 0 0; flex: 0 0 22px; accent-color: #5B2EFF">
 <span>אני מאשר/ת שמיטוב מכירות תשתמש בפרטים כדי לחזור אליי, ותעביר אותם רק לספק של הפתרון שסימנתי, לצורך זה בלבד. בלי רשימות תפוצה. <a href="privacy.html" target="_blank" style="color: #5B2EFF; font-weight: 700">מדיניות פרטיות</a></span>
@@ -125,7 +106,7 @@ button,input{font-family:inherit}
 const MIT_URL = 'https://script.google.com/macros/s/AKfycbzWZYoR2gXtcpppYj-3VnpDTIFN873zyI8suohfxuHgTc67zhQ8XYsqgbKH041iaYwZ/exec';
 function mitVal(id) { const el = document.getElementById(id); return el ? (el.type === 'checkbox' ? el.checked : el.value.trim()) : ''; }
 function mitCheck(p) {
-  const need = [['name', 'שם מלא'], ['role', 'תפקיד'], ['org', 'ארגון'], ['mail', 'מייל ארגוני'], ['phone', 'טלפון']];
+  const need = [['name', 'שם מלא'], ['mail', 'מייל ארגוני'], ['phone', 'טלפון']];
   const miss = need.filter((f) => !mitVal(p + '-' + f[0])).map((f) => f[1]);
   if (miss.length) return 'כל השדות חובה. חסר: ' + miss.join(', ');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mitVal(p + '-mail'))) return 'כתובת המייל לא נראית תקינה';
@@ -180,7 +161,7 @@ class Component extends DCLogic {
       countLine: nText,
       notSent: !st.sent, sent: !!st.sent,
       hasErr: !!st.err, err: st.err || '',
-      sendLabel: st.busy ? 'שולחים...' : 'שליחת הבקשה',
+      sendLabel: st.busy ? 'שולחים...' : 'תחזרו אליי',
       send: () => {
         if (st.busy) return;
         if (!n) { this.setState({ err: 'עוד לא בחרת פתרונות. חזרו לעולמות וסמנו "מעניין אותי".' }); return; }
@@ -190,8 +171,8 @@ class Component extends DCLogic {
         mitSend('ליד חדש בנושא: ' + names.join(', '), {
           'סוג פנייה': 'בקשת מידע על פתרונות',
           'פתרונות שנבחרו': list.map((x) => x.title).join(' | '),
-          'איך להמשיך': { meet: 'פגישת ייעוץ של 30 דקות', call: 'שיחה קצרה', mail: 'מייל מקדים' }[mode],
-          'שם מלא': mitVal('c-name'), 'תפקיד': mitVal('c-role'), 'ארגון': mitVal('c-org'),
+          'איך להמשיך': 'תחזרו אליי',
+          'שם מלא': mitVal('c-name'), 'תפקיד': '', 'ארגון': '',
           'מייל': mitVal('c-mail'), 'טלפון': mitVal('c-phone'),
           'נציגה': repName || (rep === 'mituv' ? 'מיטוב (קישור כללי של החברה)' : 'ללא (קישור כללי)'), 'אישור יצירת קשר': 'כן', 'תאריך ושעה': mitNow()
         }).then(() => {
@@ -201,11 +182,10 @@ class Component extends DCLogic {
         }).catch(() => this.setState({ busy: false, err: 'השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.' }));
       },
       hasRep: !!repName, repName, repInitial: repName ? repName.charAt(0) : '',
-      doneLine: (repName ? repName + ' ' : '') + (mode === 'mail' ? (repName ? 'תשלח לכם מייל מקדים על ' : 'מייל מקדים על ') + nText + (repName ? '.' : ' בדרך אליכם.') : (repName ? 'תחזור אליכם ' : 'נחזור אליכם ') + modeText + ' על ' + nText + '.'),
+      doneLine: 'נחזור אליכם בהקדם לגבי הפתרונות שבחרתם.',
       doneBoxes: list.map((x, k) => boxCss(x.bg, k)),
       steps: [
-        { t: 'מייל מקדים', d: 'עוד היום' },
-        { t: mode === 'meet' ? 'פגישת ייעוץ' : (mode === 'call' ? 'שיחה קצרה' : 'שיחה'), d: mode === 'mail' ? 'רק אם תבקשו' : 'בזמן שנוח לכם' },
+        { t: 'שיחה קצרה', d: 'בזמן שנוח לכם' },
         { t: 'ההחלטה', d: 'שלכם. בלי לחץ.' }
       ]
     };
