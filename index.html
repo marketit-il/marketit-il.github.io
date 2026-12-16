@@ -34,9 +34,12 @@ button,input{font-family:inherit}
 .flow .fs span{font-size:14.5px;font-weight:700;color:#3A3D46;line-height:1.35}
 .flow .fa{color:#B9BCC6;font-size:16px;margin-top:3px}
 @media (max-width:600px){.flow .fs span{font-size:12.5px}.flow{gap:4px}}
-@keyframes traypulse{0%,100%{box-shadow:0 20px 44px rgba(17,19,24,0.22),0 0 0 0 rgba(91,46,255,0.45)}50%{box-shadow:0 20px 44px rgba(17,19,24,0.22),0 0 0 9px rgba(91,46,255,0)}}
-@keyframes ctapulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-@media (prefers-reduced-motion: reduce){.tgo,.flow,*{animation:none !important}}
+@keyframes traypulse{0%,100%{box-shadow:0 20px 44px rgba(17,19,24,0.22),0 0 0 0 rgba(91,46,255,0.65)}60%{box-shadow:0 20px 44px rgba(17,19,24,0.22),0 0 0 14px rgba(91,46,255,0)}}
+@keyframes trayhop{0%,80%,100%{transform:translateY(0)}85%{transform:translateY(-10px)}90%{transform:translateY(0)}94%{transform:translateY(-4px)}97%{transform:translateY(0)}}
+@keyframes ctapulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes ctashine{0%{background-position:140% 0}55%,100%{background-position:-40% 0}}
+@keyframes tranudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-5px)}}
+@media (prefers-reduced-motion: reduce){.tgo,.flow,*:not(.tray):not(.trcta){animation:none !important}.tray{animation:traypulse 1.6s ease-in-out infinite !important}}
 @keyframes beam{0%{top:4%}50%{top:90%}100%{top:4%}}
 @media (max-width: 600px){.share-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;flex-basis:100% !important}.share-grid>a{min-width:0;flex-direction:column;justify-content:center;gap:6px !important;padding:12px 6px !important;min-height:92px !important;text-align:center}.share-grid>a>span:last-child{font-size:14px !important;white-space:normal !important;overflow:visible !important}footer>div:first-child{padding:20px !important}}
 @media (prefers-reduced-motion: reduce){.beam{animation:none !important}}
@@ -226,7 +229,7 @@ button,input{font-family:inherit}
 </footer>
 
 <div style="position: sticky; bottom: 16px; padding: 0 16px; margin-top: -110px; z-index: 5">
-<div style="max-width: 720px; margin: 0 auto; background: #FFFFFF; border-radius: 22px; padding: 12px 12px 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 20px 44px rgba(17,19,24,0.22); border: 2px solid #111318; animation: traypulse 2.2s ease-in-out infinite">
+<div style="max-width: 720px; margin: 0 auto; background: #FFFFFF; border-radius: 22px; padding: 12px 12px 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 20px 44px rgba(17,19,24,0.22); border: 2px solid #111318; animation: traypulse 1.6s ease-in-out infinite, trayhop 4s ease-in-out infinite" class="tray">
 <div style="display: flex; align-items: center; gap: 10px; min-width: 0">
 <div style="display: flex">
 <sc-for list="{{cartDots}}" as="d" hint-placeholder-count="3">
@@ -238,7 +241,7 @@ button,input{font-family:inherit}
 <span style="font-size: 13px; color: #5A5E6A">{{trayNames}}</span>
 </div>
 </div>
-<a data-ev="to_request" href="request.html" style="min-height: 50px; display: flex; align-items: center; padding: 0 20px; border-radius: 14px; background: #5B2EFF; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 800; animation: ctapulse 2.2s ease-in-out infinite">חזרו אליי</a>
+<a data-ev="to_request" href="request.html" style="min-height: 50px; display: flex; align-items: center; padding: 0 20px; border-radius: 14px; gap: 8px; background: linear-gradient(110deg,#5B2EFF 35%,#A68BFF 50%,#5B2EFF 65%); background-size: 250% 100%; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 800; animation: ctapulse 1.6s ease-in-out infinite, ctashine 2.8s ease-in-out infinite" class="trcta">חזרו אליי <span style="display: inline-block; animation: tranudge 1s ease-in-out infinite">←</span></a>
 </div>
 </div>
 </div>
