@@ -163,7 +163,7 @@ class Component extends DCLogic {
       sendLabel: st.busy ? 'שולחים...' : 'תחזרו אליי',
       send: () => {
         if (st.busy) return;
-        if (!n) { this.setState({ err: 'עוד לא בחרת פתרונות. חזרו לעולמות וסמנו "מעניין אותי".' }); return; }
+        if (!n) { this.setState({ err: 'עוד לא בחרת פתרונות. חזרו לעולמות ולחצו "ספרו לי עוד".' }); return; }
         const e = mitCheck('c'); if (e) { this.setState({ err: e }); return; }
         this.setState({ busy: true, err: '' });
         const names = list.map((x) => x.title);
