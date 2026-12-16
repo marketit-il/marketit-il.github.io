@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Market.IT – מרקט חכם לעולמות ה-IT</title>
+<title>Market.IT – מרקטפלייס חכם לעולמות ה-IT</title>
 <meta name="description" content="כל פתרונות ה-IT לארגון במקום אחד. מסתובבים בין עולמות ה-IT, מסמנים מה מעניין, ומקבלים מידע רק על מה שבחרתם.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Market.IT">
-<meta property="og:title" content="Market.IT – מרקט חכם לעולמות ה-IT">
-<meta property="og:description" content="כל מה שהארגון שלך צריך. במקום אחד, בשקט.">
+<meta property="og:title" content="Market.IT – מרקטפלייס חכם לעולמות ה-IT">
+<meta property="og:description" content="כל הפתרונות הטכנולוגיים שהארגון שלך צריך. במקום אחד.">
 <meta property="og:image" content="https://marketit-il.github.io/og-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,6 +26,17 @@ a{color:#111318}a:hover{color:#5B2EFF}
 button,input{font-family:inherit}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
 @media (max-width: 600px){.bento{grid-template-columns:repeat(2,minmax(0,1fr)) !important;grid-template-rows:none !important}.bento>button{grid-column:span 1 !important;grid-row:span 1 !important;min-height:104px}.bento>button:first-child{grid-column:span 2 !important}}
+@keyframes tnudge{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(-6px)}90%{transform:translateX(0)}}
+.wtile:hover{transform:translateY(-3px)}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:start;gap:6px;margin:0 0 18px;padding:2px 4px 16px;border-bottom:1px solid #ECEEF2;text-align:center}
+.flow .fs{display:flex;flex-direction:column;align-items:center;gap:6px}
+.flow .fs b{width:26px;height:26px;border-radius:50%;border:1.5px solid #5B2EFF;color:#5B2EFF;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;background:#FFFFFF}
+.flow .fs span{font-size:14.5px;font-weight:700;color:#3A3D46;line-height:1.35}
+.flow .fa{color:#B9BCC6;font-size:16px;margin-top:3px}
+@media (max-width:600px){.flow .fs span{font-size:12.5px}.flow{gap:4px}}
+@keyframes traypulse{0%,100%{box-shadow:0 20px 44px rgba(17,19,24,0.22),0 0 0 0 rgba(91,46,255,0.45)}50%{box-shadow:0 20px 44px rgba(17,19,24,0.22),0 0 0 9px rgba(91,46,255,0)}}
+@keyframes ctapulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media (prefers-reduced-motion: reduce){.tgo,.flow,*{animation:none !important}}
 @keyframes beam{0%{top:4%}50%{top:90%}100%{top:4%}}
 @media (max-width: 600px){.share-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;flex-basis:100% !important}.share-grid>a{min-width:0;flex-direction:column;justify-content:center;gap:6px !important;padding:12px 6px !important;min-height:92px !important;text-align:center}.share-grid>a>span:last-child{font-size:14px !important;white-space:normal !important;overflow:visible !important}footer>div:first-child{padding:20px !important}}
 @media (prefers-reduced-motion: reduce){.beam{animation:none !important}}
@@ -58,7 +69,7 @@ button,input{font-family:inherit}
 </sc-for>
 <sc-if value="{{noResults}}" hint-placeholder-val="{{ false }}">
 <div style="padding: 10px 8px; display: flex; flex-direction: column; gap: 10px">
-<b style="font-size: 16px">לא מצאנו את "{{q}}" במרקט</b>
+<b style="font-size: 16px">לא מצאנו את "{{q}}" במרקטפלייס</b>
 <span style="font-size: 14px; color: #3A3D46">השאירו פרטים ונמצא את זה בשבילכם.</span>
 <button type="button" data-ev="ask_open" data-d="חיפוש ללא תוצאות" onClick="{{openAskQ}}" style="min-height: 46px; border-radius: 12px; border: none; cursor: pointer; background: #5B2EFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px">השאירו לנו פרטים</button>
 </div>
@@ -68,7 +79,7 @@ button,input{font-family:inherit}
 </div>
 <a data-ev="to_request" href="request.html" style="min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-radius: 14px; background: #111318; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 16px">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v11"></path><path d="M15 5.9 14 10h5.8a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 18.4 21H7V10l4-8a3 3 0 0 1 3 3.9z"></path></svg>
-הבחירה שלי
+הפתרונות הרלוונטיים לי
 <span style="{{cartBadge}}">{{count}}</span>
 </a>
 </div>
@@ -76,23 +87,27 @@ button,input{font-family:inherit}
 
 <section style="max-width: 1320px; margin: 0 auto; padding: 36px 24px 10px; display: flex; flex-wrap: wrap; gap: 34px; align-items: center">
 <div style="flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 18px">
-<span style="align-self: flex-start; font-size: 14px; font-weight: 700; background: #FFFFFF; border: 1.5px solid #D9DCE3; border-radius: 999px; padding: 6px 14px">מרקט חכם לעולמות ה-IT</span>
-<h1 style="margin: 0; font-size: clamp(36px, 3.6vw, 52px); font-weight: 900; line-height: 1.05; letter-spacing: -1.5px">כל מה שהארגון שלך צריך.<br><span style="color: #5B2EFF">במקום אחד, בשקט.</span></h1>
+<span style="align-self: flex-start; font-size: 14px; font-weight: 700; background: #FFFFFF; border: 1.5px solid #D9DCE3; border-radius: 999px; padding: 6px 14px">מרקטפלייס חכם לעולמות ה-IT</span>
+<h1 style="margin: 0; font-size: clamp(32px, 3.3vw, 48px); font-weight: 900; line-height: 1.08; letter-spacing: -1.2px">כל הפתרונות הטכנולוגיים שהארגון שלך צריך.<br><span style="color: #5B2EFF">במקום אחד.</span></h1>
 <p style="margin: 0; font-size: 19px; line-height: 1.5; color: #3A3D46; max-width: 520px">מסתובבים בין עולמות ה-IT, מסמנים מה מעניין אותך, ומקבלים מידע רק על מה שבחרת.</p>
 <span style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: #FFFFFF; border: 1.5px solid #D9DCE3; border-radius: 999px; padding: 8px 16px; font-size: 15px; font-weight: 800; color: #111318"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B2EFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg>בלי ספאם · בלי רשימות תפוצה</span>
 </div>
 
 <div style="flex: 1 1 560px; min-width: 0; background: #FFFFFF; border-radius: 28px; padding: 26px 22px 18px; box-shadow: 0 24px 50px rgba(17,19,24,0.10)" role="group" aria-label="עולמות ה-IT">
+<div class="flow">
+<div class="fs"><b>1</b><span>מדפדפים בין עולמות ה-IT</span></div><span class="fa">←</span>
+<div class="fs"><b>2</b><span>בוחרים את הפתרון הרלוונטי</span></div><span class="fa">←</span>
+<div class="fs"><b>3</b><span>מומחה מטעמנו חוזר אליך עם כל הפרטים</span></div>
+</div>
 <div class="bento" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(108px, 1fr)); grid-auto-rows: minmax(96px, auto); gap: 10px">
 <sc-for list="{{tiles}}" as="t" hint-placeholder-count="8">
-<button type="button" data-ev="world" data-d="{{t.code}}" onClick="{{t.pick}}" aria-label="{{t.aria}}" style="{{t.style}}">
+<button class="wtile" type="button" data-ev="world" data-d="{{t.code}}" onClick="{{t.pick}}" aria-label="{{t.aria}}" style="{{t.style}}">
 <span style="display: flex; justify-content: space-between; align-items: flex-start; width: 100%">
 <span style="font-family: 'Archivo Black', sans-serif; font-size: {{t.codeSize}}; direction: ltr; letter-spacing: -0.5px; line-height: 1">{{t.code}}</span>
-<span style="{{t.dot}}"></span>
+<span class="tgo" style="{{t.dot}}">←</span>
 </span>
 <span style="display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: right">
 <span style="font-size: {{t.nameSize}}; font-weight: 800; line-height: 1.15">{{t.name}}</span>
-<span style="font-size: 12px; font-weight: 600; opacity: 0.8">{{t.count}}</span>
 </span>
 </button>
 </sc-for>
@@ -104,7 +119,7 @@ button,input{font-family:inherit}
 <section aria-label="הכול כאן" style="max-width: 1320px; margin: 26px auto 0; padding: 0 24px">
 <div style="background: #111318; color: #FFFFFF; border-radius: 26px; padding: 24px 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 22px; text-align: center">
 <span style="font-size: 30px; font-weight: 900; color: #C9B8FF">הכול כאן.</span>
-<span style="font-size: 24px; font-weight: 800">מקום אחד · מרקט חכם · מהיר</span>
+<span style="font-size: 24px; font-weight: 800">מקום אחד · מרקטפלייס חכם · מהיר</span>
 </div>
 </section>
 
@@ -116,7 +131,7 @@ button,input{font-family:inherit}
 </button>
 </sc-for>
 <button type="button" data-ev="ask_open" data-d="כפתור לא מצאת" onClick="{{openAsk}}" style="flex: 0 0 auto; margin-right: auto; min-height: 56px; padding: 6px 12px; border-radius: 14px; display: flex; align-items: center; gap: 10px; cursor: pointer; background: #FFFFFF; color: #111318; border: 2px dashed #111318">
-<span style="font-size: 14px; font-weight: 800; white-space: nowrap">לא מצאת את מה שחיפשת?</span>
+<span style="font-size: 14px; font-weight: 800; white-space: nowrap">לא מצאת את הפתרון שחיפשת?</span>
 <span style="width: 26px; height: 26px; flex: 0 0 26px; border-radius: 50%; background: #5B2EFF; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></span>
 </button>
 </nav>
@@ -129,10 +144,10 @@ button,input{font-family:inherit}
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: start">
 <sc-for list="{{products}}" as="p" hint-placeholder-count="3">
 <article id="{{p.domId}}" style="{{p.card}}">
-<div style="{{p.band}}"></div>
-<div style="padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1">
-<b style="font-size: 20px; font-weight: 800; line-height: 1.2">{{p.title}}</b>
-<span style="font-size: 15px; line-height: 1.5; color: #3A3D46; flex: 1">{{p.desc}}</span>
+<div style="padding: 20px 20px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1">
+<span style="{{p.wchip}}"><i style="{{p.wdot}}"></i>{{p.world}}</span>
+<b style="font-size: 21px; font-weight: 900; line-height: 1.25; letter-spacing: -0.3px">{{p.title}}</b>
+<span style="font-size: 15.5px; line-height: 1.6; color: #4A4F5C; flex: 1">{{p.desc}}</span>
 <sc-if value="{{p.open}}" hint-placeholder-val="{{ false }}">
 <div style="{{p.panel}}">
 <b style="font-size: 15px">מה מקבלים</b>
@@ -175,7 +190,7 @@ button,input{font-family:inherit}
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="ask-role" style="font-size: 14px; font-weight: 700">תפקיד</label><input id="ask-role" type="text" autocomplete="organization-title" style="height: 48px; border: 2px solid #D9DCE3; border-radius: 12px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #111318; width: 100%; box-sizing: border-box"></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="ask-org" style="font-size: 14px; font-weight: 700">ארגון</label><input id="ask-org" type="text" autocomplete="organization" style="height: 48px; border: 2px solid #D9DCE3; border-radius: 12px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #111318; width: 100%; box-sizing: border-box"></div>
 </div>
-<div style="display: flex; flex-direction: column; gap: 4px"><label for="ask-mail" style="font-size: 14px; font-weight: 700">מייל ארגוני</label><input id="ask-mail" type="email" autocomplete="email" dir="ltr" style="height: 48px; border: 2px solid #D9DCE3; border-radius: 12px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #111318; width: 100%; box-sizing: border-box"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="ask-mail" style="font-size: 14px; font-weight: 700">מייל</label><input id="ask-mail" type="email" autocomplete="email" dir="ltr" style="height: 48px; border: 2px solid #D9DCE3; border-radius: 12px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #111318; width: 100%; box-sizing: border-box"></div>
 <div style="display: flex; flex-direction: column; gap: 4px"><label for="ask-phone" style="font-size: 14px; font-weight: 700">טלפון</label><input id="ask-phone" type="tel" autocomplete="tel" dir="ltr" style="height: 48px; border: 2px solid #D9DCE3; border-radius: 12px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #111318; width: 100%; box-sizing: border-box"></div>
 <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #3A3D46; line-height: 1.45"><input id="ask-ok" type="checkbox" style="width: 22px; height: 22px; margin: 1px 0 0; flex: 0 0 22px; accent-color: #5B2EFF"><span>אני מסכים/ה שמיטוב מכירות תחזור אליי בנוגע לבקשה הזו. <a href="privacy.html" target="_blank" style="color: #5B2EFF; font-weight: 700">מדיניות פרטיות</a></span></label>
 <sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 14px; font-weight: 700; color: #C62828">{{err}}</span></sc-if>
@@ -206,12 +221,12 @@ button,input{font-family:inherit}
 </div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding: 18px 6px 0; font-size: 13px; color: #5A5E6A">
 <a data-ev="mituv" href="https://www.mituvforsales.co.il/" target="_blank" rel="noopener" title="מבית מיטוב מכירות" aria-label="Market.IT · מבית מיטוב מכירות (נפתח באתר מיטוב)" style="font-family: 'Archivo Black', sans-serif; font-size: 16px; color: #111318; direction: ltr; display: flex; align-items: center; line-height: 1; color: inherit; text-decoration: none">Market<img src="mituv-mark.svg" alt="" aria-hidden="true" style="width: 10px; height: 10px; margin: 0 2px; align-self: center; transform: translateY(-0.04em)">IT</a>
-<span>מרקט חכם לעולמות ה-IT</span>
+<span>מרקטפלייס חכם לעולמות ה-IT</span>
 </div>
 </footer>
 
 <div style="position: sticky; bottom: 16px; padding: 0 16px; margin-top: -110px; z-index: 5">
-<div style="max-width: 720px; margin: 0 auto; background: #FFFFFF; border-radius: 22px; padding: 12px 12px 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 20px 44px rgba(17,19,24,0.22); border: 2px solid #111318">
+<div style="max-width: 720px; margin: 0 auto; background: #FFFFFF; border-radius: 22px; padding: 12px 12px 12px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; box-shadow: 0 20px 44px rgba(17,19,24,0.22); border: 2px solid #111318; animation: traypulse 2.2s ease-in-out infinite">
 <div style="display: flex; align-items: center; gap: 10px; min-width: 0">
 <div style="display: flex">
 <sc-for list="{{cartDots}}" as="d" hint-placeholder-count="3">
@@ -223,7 +238,7 @@ button,input{font-family:inherit}
 <span style="font-size: 13px; color: #5A5E6A">{{trayNames}}</span>
 </div>
 </div>
-<a data-ev="to_request" href="request.html" style="min-height: 50px; display: flex; align-items: center; padding: 0 20px; border-radius: 14px; background: #5B2EFF; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 800">לבקשת מידע</a>
+<a data-ev="to_request" href="request.html" style="min-height: 50px; display: flex; align-items: center; padding: 0 20px; border-radius: 14px; background: #5B2EFF; color: #FFFFFF; text-decoration: none; font-size: 16px; font-weight: 800; animation: ctapulse 2.2s ease-in-out infinite">חזרו אליי</a>
 </div>
 </div>
 </div>
@@ -237,7 +252,7 @@ button,input{font-family:inherit}
 const MIT_URL = 'https://script.google.com/macros/s/AKfycbzWZYoR2gXtcpppYj-3VnpDTIFN873zyI8suohfxuHgTc67zhQ8XYsqgbKH041iaYwZ/exec';
 function mitVal(id) { const el = document.getElementById(id); return el ? (el.type === 'checkbox' ? el.checked : el.value.trim()) : ''; }
 function mitCheck(p) {
-  const need = [['name', 'שם מלא'], ['role', 'תפקיד'], ['org', 'ארגון'], ['mail', 'מייל ארגוני'], ['phone', 'טלפון']];
+  const need = [['name', 'שם מלא'], ['role', 'תפקיד'], ['org', 'ארגון'], ['mail', 'מייל'], ['phone', 'טלפון']];
   const miss = need.filter((f) => !mitVal(p + '-' + f[0])).map((f) => f[1]);
   if (miss.length) return 'כל השדות חובה. חסר: ' + miss.join(', ');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mitVal(p + '-mail'))) return 'כתובת המייל לא נראית תקינה';
@@ -303,8 +318,8 @@ class Component extends DCLogic {
         codeSize: i === 0 ? 'clamp(26px, 3vw, 40px)' : (big ? '22px' : '17px'),
         nameSize: i === 0 ? '18px' : '14px',
         pick: () => this.setState({ sel: i, goList: true }),
-        style: spans[i] + '; position: relative; border: none; border-radius: 18px; padding: 14px; background: ' + w.bg + '; color: ' + w.fg + '; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; cursor: pointer; text-align: right; transition: transform .2s, box-shadow .2s; ' + (on ? 'transform: translateY(-4px); box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px #111318, 0 18px 30px rgba(17,19,24,0.22)' : 'box-shadow: 0 8px 18px rgba(17,19,24,0.10)'),
-        dot: 'width: 12px; height: 12px; border-radius: 50%; border: 2px solid ' + w.fg + '; background: ' + (on ? w.fg : 'transparent')
+        cls: 'wtile', style: spans[i] + '; position: relative; border: none; border-radius: 18px; padding: 14px; background: ' + w.bg + '; color: ' + w.fg + '; display: flex; flex-direction: column; justify-content: space-between; align-items: stretch; cursor: pointer; text-align: right; transition: transform .2s, box-shadow .2s; ' + (on ? 'transform: translateY(-4px); box-shadow: 0 0 0 3px #FFFFFF, 0 0 0 6px #111318, 0 18px 30px rgba(17,19,24,0.22)' : 'box-shadow: 0 8px 18px rgba(17,19,24,0.10)'),
+        dot: 'width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; line-height: 1; background: ' + (on ? w.fg : (w.fg === '#FFFFFF' ? 'rgba(255,255,255,0.22)' : 'rgba(17,19,24,0.12)')) + '; color: ' + (on ? w.bg : w.fg) + '; animation: tnudge 2.6s ease-in-out ' + (i * 0.25) + 's infinite'
       };
     });
     const aisles = D.map((w, i) => ({
@@ -321,7 +336,8 @@ class Component extends DCLogic {
         code: cur.code, title: s.t, desc: s.d, world: cur.name, domId: 'sol-' + id,
         chip: 'font-size: 13px; font-weight: 700; border-radius: 999px; padding: 4px 10px; background: ' + (cur.fg === '#FFFFFF' ? 'rgba(255,255,255,0.18)' : 'rgba(17,19,24,0.10)'),
         spec: [{ k: 'תחום', v: cur.name }].filter((r) => r.v),
-        card: 'background: #FFFFFF; border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; border: 1.5px solid ' + (on ? '#5B2EFF' : '#E3E5EA') + '; box-shadow: ' + (on ? '0 10px 26px rgba(91,46,255,0.12)' : 'none') + '; transition: border-color .2s, box-shadow .2s',
+        wchip: 'align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 700; color: #5A5E6A; background: #F4F5F8; border-radius: 999px; padding: 4px 10px', wdot: 'width: 8px; height: 8px; border-radius: 50%; background: ' + (cur.bg === '#111318' ? '#3A3D46' : cur.bg),
+        card: 'background: #FFFFFF; border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; border: 1px solid ' + (on ? '#5B2EFF' : '#ECEEF2') + '; box-shadow: ' + (on ? '0 12px 28px rgba(91,46,255,0.14)' : '0 6px 18px rgba(17,19,24,0.05)') + '; transition: border-color .2s, box-shadow .2s',
         band: 'height: 6px; background: ' + (cur.bg === '#111318' ? '#3A3D46' : cur.bg),
         meta: '',
         noMore: !(s.g && s.g.length), onStr: on ? 'true' : 'false',
@@ -329,7 +345,7 @@ class Component extends DCLogic {
         btnLabel: on ? 'מעניין אותי ✓' : 'מעניין אותי',
         heartFill: on ? 'currentColor' : 'none',
         open: isOpen, openStr: isOpen ? 'true' : 'false',
-        moreLabel: isOpen ? 'פחות מידע' : 'מידע נוסף',
+        moreLabel: isOpen ? 'פחות מידע' : 'למידע נוסף',
         chev: 'transition: transform .2s; transform: rotate(' + (isOpen ? '180' : '0') + 'deg)',
         more: () => { const o = Object.assign({}, (this.state && this.state.open) || {}); o[id] = !o[id]; this.setState({ open: o }); },
         gets: s.g || [], hasMore: !!(s.g && s.g.length),
@@ -356,7 +372,7 @@ class Component extends DCLogic {
     } catch (e) { rep = ''; }
     const base = 'https://marketit-il.github.io/';
     const shareUrl = base + (rep ? '?rep=' + encodeURIComponent(rep) : '');
-    const shareText = 'Market.IT – מרקט חכם לעולמות ה-IT. כל מה שהארגון שלך צריך, במקום אחד:';
+    const shareText = 'Market.IT – מרקטפלייס חכם לעולמות ה-IT. כל הפתרונות הטכנולוגיים שהארגון שלך צריך, במקום אחד:';
     const E = encodeURIComponent;
     const shareTile = 'min-height: 64px; border-radius: 16px; padding: 10px 12px; display: flex; align-items: center; gap: 10px; text-decoration: none; color: #111318; background: ';
     const iconCss = (bg, fg) => 'width: 36px; height: 36px; flex: 0 0 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: Archivo Black, sans-serif; font-size: 16px; background: ' + bg + '; color: ' + fg;
@@ -365,7 +381,7 @@ class Component extends DCLogic {
       { label: 'WhatsApp', glyph: 'W', bg: '#2EE6A8', ib: '#111318', ifg: '#FFFFFF', href: 'https://wa.me/?text=' + E(shareText + ' ' + shareUrl) },
       { label: 'Facebook', glyph: 'f', bg: '#7FD4FF', ib: '#111318', ifg: '#FFFFFF', href: 'https://www.facebook.com/sharer/sharer.php?u=' + E(shareUrl) },
       { label: 'X', glyph: 'X', bg: '#FFD84D', ib: '#111318', ifg: '#FFFFFF', href: 'https://twitter.com/intent/tweet?text=' + E(shareText) + '&url=' + E(shareUrl) },
-      { label: 'מייל', glyph: '@', bg: '#FF8A65', ib: '#111318', ifg: '#FFFFFF', href: 'mailto:?subject=' + E('Market.IT – מרקט חכם לעולמות ה-IT') + '&body=' + E(shareText + '\n' + shareUrl) },
+      { label: 'מייל', glyph: '@', bg: '#FF8A65', ib: '#111318', ifg: '#FFFFFF', href: 'mailto:?subject=' + E('Market.IT – מרקטפלייס חכם לעולמות ה-IT') + '&body=' + E(shareText + '\n' + shareUrl) },
       { label: 'טלגרם', glyph: 'T', bg: '#FF4FA3', ib: '#111318', ifg: '#FFFFFF', href: 'https://t.me/share/url?url=' + E(shareUrl) + '&text=' + E(shareText) }
     ].map((x) => ({ ...x, aria: 'שיתוף ב־' + x.label, style: shareTile + x.bg, icon: iconCss(x.ib, x.ifg) }));
     const q = (st.q || '').trim();
@@ -389,7 +405,7 @@ class Component extends DCLogic {
     const repN = rep ? (rep in REPS ? REPS[rep] : decodeURIComponent(rep)) : '';
     return {
       ask: !!st.ask, askOpen: !st.askSent, askDone: !!st.askSent,
-      askTitle: st.askSent ? 'תודה, קיבלנו.' : 'לא מצאת את מה שחיפשת?',
+      askTitle: st.askSent ? 'תודה, קיבלנו.' : 'לא מצאת את הפתרון שחיפשת?',
       askDoneLine: (repN ? repN + ' תחזור אלייך' : 'נחזור אליך') + ' עם הפתרון המתאים בהקדם.',
       openAsk: () => this.setState({ ask: true, askSent: false, askFill: '', err: '' }),
       openAskQ: () => this.setState({ ask: true, askSent: false, askFill: q, q: '', err: '' }),
