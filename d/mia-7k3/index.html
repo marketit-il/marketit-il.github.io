@@ -1,0 +1,178 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מיה · הדמיה להתנסות</title>
+<meta name="claude:search" content="Interactive prototype of an AI shopping assistant named Mia inside an IT solutions marketplace page in Hebrew. Visitors type a need, Mia answers with matching solution cards, they add them to a list and ask to be called back. Light grey page, white panel, black buttons and a pulsing ring in many colours. A chatbot or virtual sales assistant demo.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;600;700;800;900&family=Archivo+Black&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box;min-width:0;margin:0}
+body{background:#EEF0F3;color:#111318;font:16px/1.5 'Noto Sans Hebrew',sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+header{background:#fff;border-bottom:1px solid #E1E4E9;display:flex;align-items:center;gap:16px;padding:10px clamp(16px,4vw,44px);flex-wrap:wrap}
+.logo b{font-family:'Archivo Black';font-size:24px;display:flex;align-items:center;gap:3px;direction:ltr;line-height:1}.mk{width:22px;height:22px}.logo small{display:block;font-size:11.5px;font-weight:700;color:#5A5E6A}
+.demo{margin:0 auto;font-size:12.5px;font-weight:800;background:#F1EEFF;color:#4B22E0;border-radius:8px;padding:4px 10px}
+.my{height:42px;border:0;border-radius:14px;background:#111318;color:#fff;padding:0 14px;display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;cursor:pointer}.my i{font-style:normal;background:#5B2EFF;border-radius:50%;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,620px);gap:clamp(20px,4vw,48px);padding:28px clamp(16px,4vw,44px);max-width:1300px;margin:0 auto;align-items:start}
+h1{font-size:clamp(32px,4vw,48px);font-weight:900;line-height:1.08;letter-spacing:-1px;margin-top:30px}h1 span{color:#5B2EFF}.sub{font-size:19px;font-weight:800;margin-top:14px}
+.how{margin-top:26px;font-size:15px;color:#3A3D46;display:grid;gap:8px}.how div{display:flex;gap:10px;align-items:center}.how b{width:26px;height:26px;border-radius:50%;background:#111318;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12.5px;flex:none}
+.panel{background:#fff;border-radius:26px;position:relative;overflow:hidden;display:flex;flex-direction:column;height:min(640px,calc(100vh - 110px));min-height:520px}
+.panel:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#5B2EFF,#FF4FA3,#111318,#7FD4FF,#2EE6A8,#FFD84D,#C9B8FF,#B8F03C,#FF8A65)}
+.top{display:flex;flex-direction:column;align-items:center;padding:30px 20px 8px;transition:padding .4s}
+.orb{position:relative;width:132px;height:132px;transition:width .45s,height .45s;flex:none}
+.orb svg.bars{position:absolute;inset:-22%;width:144%;height:144%}
+.ring{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#5B2EFF,#FF4FA3,#FF8A65,#FFD84D,#B8F03C,#2EE6A8,#7FD4FF,#C9B8FF,#5B2EFF);animation:spin 8s linear infinite}
+.core{position:absolute;inset:6%;border-radius:50%;background:#111318;border:4px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.core b{font-family:'Archivo Black';font-size:44px;line-height:1;transition:font-size .45s}.core svg{width:38%;transition:width .45s}
+.halo{position:absolute;inset:-8px;border-radius:50%;border:2px solid #5B2EFF;animation:halo 1.8s ease-out infinite}
+.orb.talk .halo{animation:none;opacity:0}.orb{animation:breathe 1.8s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes halo{from{transform:scale(1);opacity:.5}to{transform:scale(1.28);opacity:0}}@keyframes breathe{50%{transform:scale(1.03)}}
+.hi{font-size:24px;font-weight:900;margin-top:16px;text-align:center}.hint{font-size:14.5px;color:#5A5E6A;text-align:center}
+.panel.chat .top{flex-direction:row;gap:12px;padding:16px 18px 10px;border-bottom:1px solid #EEF0F3}.panel.chat .orb{width:52px;height:52px}.panel.chat .core b{font-size:17px}.panel.chat .core{border-width:2px}.panel.chat .halo{inset:-5px}
+.panel.chat .hi{font-size:17px;margin:0;text-align:right}.panel.chat .hint{text-align:right;font-size:12.5px}
+.who{flex:1}.panel:not(.chat) .who{flex:none}
+.snd{border:1px solid #DADDE2;background:#fff;border-radius:12px;padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer;display:none}.panel.chat .snd{display:block}.snd[aria-pressed=true]{background:#F1EEFF;border-color:#C9B8FF;color:#4B22E0}
+.log{flex:1;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:9px}
+.panel:not(.chat) .log{display:none}
+.u{align-self:flex-start;background:#111318;color:#fff;border-radius:14px 14px 14px 4px;padding:9px 13px;font-size:15px;max-width:85%}
+.m{align-self:flex-end;background:#F4F5F8;border-radius:14px 14px 4px 14px;padding:9px 13px;font-size:15px;max-width:88%}
+.u,.m{animation:in .3s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.dots i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#9AA0AD;margin:0 2px;animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dt{50%{opacity:.2}}
+.cards{align-self:stretch;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:9px;animation:in .3s ease-out}
+.card{background:#fff;border:1px solid #E1E4E9;border-radius:14px;padding:11px 12px;display:flex;flex-direction:column}
+.tg{font-size:11.5px;font-weight:700;color:#5A5E6A;display:flex;align-items:center;gap:5px}.tg i{width:7px;height:7px;border-radius:50%}
+.card b{font-size:14px;line-height:1.3;margin:4px 0 2px}.card small{font-size:12.5px;color:#6B7080;margin-bottom:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.add{margin-top:auto;align-self:flex-start;background:#fff;border:1.5px solid var(--c);border-radius:9px;padding:5px 10px;font-size:12.5px;font-weight:800;cursor:pointer;min-height:34px}
+.card.on{border-color:var(--c)}.card.on .add{background:var(--c);color:var(--t)}
+.cta{align-self:flex-end;display:flex;gap:12px;align-items:center;flex-wrap:wrap;animation:in .3s ease-out}
+.go{background:#111318;color:#fff;border:0;font-weight:800;border-radius:12px;padding:11px 20px;font-size:15px;cursor:pointer}.cta small{font-size:12.5px;color:#5A5E6A}.cta small b{color:#1E9E6A}
+.bottom{padding:10px 18px 16px}
+.box{border:2px solid #111318;border-radius:14px;padding:6px 6px 6px 8px;display:flex;align-items:center;gap:8px}
+.box input{flex:1;border:0;outline:0;font-size:16px;padding:6px 8px;background:transparent}
+.send{width:42px;height:42px;border-radius:11px;background:#111318;color:#fff;border:0;font-size:18px;font-weight:800;cursor:pointer}
+.mic{width:42px;height:42px;border-radius:11px;border:1.5px solid #DADDE2;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center}.mic.rec{background:#FF4FA3;border-color:#FF4FA3;color:#fff;animation:breathe 1s infinite}.mic[hidden]{display:none}
+.chips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-top:10px}.panel.chat .chips{display:none}
+.chips button{font-size:13px;font-weight:700;border:1px solid #DADDE2;background:#fff;border-radius:16px;padding:6px 12px;display:flex;align-items:center;gap:6px;cursor:pointer;min-height:34px}.chips i{width:7px;height:7px;border-radius:50%}
+.worlds{margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;font-size:12.5px;color:#5A5E6A;align-items:center}.panel.chat .worlds{display:none}
+.worlds button{border:0;border-radius:8px;padding:4px 9px;font-family:'Archivo Black';font-size:12px;cursor:pointer;min-height:30px}
+.foot{font-size:11.5px;color:#80848F;text-align:center;margin-top:8px}
+:focus-visible{outline:3px solid #5B2EFF;outline-offset:2px}
+dialog{border:0;border-radius:22px;padding:26px;width:min(440px,92vw);box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}dialog::backdrop{background:rgba(17,19,24,.45)}
+dialog h2{font-size:22px;font-weight:900}dialog p{font-size:14px;color:#5A5E6A;margin:4px 0 14px}
+dialog label{display:block;font-size:13px;font-weight:700;margin-top:10px}dialog input{width:100%;border:1.5px solid #DADDE2;border-radius:11px;padding:10px 12px;font-size:16px;margin-top:4px}
+.picked{display:flex;flex-wrap:wrap;gap:6px}.picked span{font-size:12.5px;font-weight:700;background:#F4F5F8;border-radius:8px;padding:3px 8px}
+.row{display:flex;gap:10px;margin-top:18px;align-items:center}.x{background:none;border:0;font-weight:700;color:#5A5E6A;cursor:pointer;padding:10px}
+.ok{text-align:center}.ok div{font-size:44px}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}h1{margin-top:0}.how{display:none}.panel{height:620px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><div class="logo"><b>Market<svg class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><clipPath id="mc"><circle cx="50" cy="50" r="50"/></clipPath><linearGradient id="gt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B9DB0"/><stop offset="1" stop-color="#14B8C4"/></linearGradient><linearGradient id="go" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE8A3C"/><stop offset="1" stop-color="#F2B23F"/></linearGradient></defs><g clip-path="url(#mc)"><polygon points="22,9 30,20.5 44.6,20.5 72.6,57.3 96,26 110,-10 10,-10" fill="url(#gt)"/><polygon points="99,41 73,76 82,88 115,115 115,30" fill="url(#gt)"/><polygon points="5.7,72.3 28,42 56,79 71,79 79,89 70,115 -10,115" fill="url(#go)"/><polygon points="19,12 27,22 1,58 -10,40 -10,-10" fill="url(#go)"/></g></svg>
+IT</b><small>מרקטפלייס חכם לעולמות ה-IT</small></div><span class="demo">הדמיה להתנסות · שום דבר לא נשלח</span><button class="my" id="my" type="button">הפתרונות הרלוונטיים לי <i id="cnt">0</i></button></header>
+<main><section><h1>כל הפתרונות הטכנולוגיים שהארגון שלך צריך.<br><span>במקום אחד.</span></h1><p class="sub">כתובת אחת קבועה לכל עולמות ה-IT.</p>
+<div class="how"><div><b>1</b>מספרים למיה מה צריך</div><div><b>2</b>מסמנים את הפתרונות הרלוונטיים</div><div><b>3</b>מומחה מטעמנו חוזר אליך</div></div></section>
+<section class="panel" id="panel">
+<div class="top"><div class="orb" id="orb"><svg class="bars" id="bars" viewBox="0 0 200 200"></svg><span class="halo"></span><span class="ring"></span><span class="core"><b>M</b><svg viewBox="0 0 44 14"><path id="smile" d="M4 3 Q22 15 40 3" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg></span></div>
+<div class="who"><p class="hi">היי, אני מיה. מה צריך היום?</p><p class="hint">כתבו בחופשיות, ואמצא לכם פתרון בשניות</p></div><button class="snd" id="snd" type="button" aria-pressed="false">🔈 קול כבוי</button></div>
+<div class="log" id="log" aria-live="polite"></div>
+<div class="bottom"><form class="box" id="f"><input id="q" placeholder="למשל: עובד חדש מתחיל ביום ראשון ואין לו מחשב" autocomplete="off" aria-label="מה צריך?"><button class="mic" id="mic" type="button" aria-label="הקלטה" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="send" aria-label="שליחה">←</button></form>
+<div class="chips" id="chips"></div><div class="worlds" id="worlds">או בחרו עולם:</div>
+<p class="foot">מיה היא עוזרת AI ועלולה לטעות · אין לכתוב כאן פרטים אישיים או סודיים</p></div></section></main>
+<dialog id="dlg"><div id="dlgIn"></div></dialog>
+<script>
+{
+const W=[{"c": "SEC", "n": "סייבר ואבטחה", "bg": "#5B2EFF", "s": [{"t": "אבטחת אפליקציות וסוכני AI", "d": "הגנה על אפליקציות ה-AI שהארגון מפתח ועל סוכני ה-AI שפועלים בו: מה מותר לכל סוכן לעשות, מי משתמש במה, והגנה מפני מתקפות.", "k": "אבטחת AI, סוכני AI, Governance, Prompt Injection, Red Teaming, Copilot, ChatGPT, Claude"}, {"t": "SASE – גישה מאובטחת וגלישה בטוחה מכל מקום", "d": "אבטחה שזזה עם העובד לכל מקום: גישה מאובטחת לארגון במקום VPN, גלישה בטוחה ושליטה על כלי AI ואפליקציות ענן.", "k": "SASE, VPN, Zero Trust, גלישה מאובטחת, ZTNA, SWG, CASB, Enterprise Browser, עבודה מרחוק"}, {"t": "שליטה על השימוש של העובדים בכלי AI (Shadow AI)", "d": "נראות ושליטה על כלי ה-AI שהעובדים משתמשים בהם, כמו ChatGPT, Claude ו-Gemini, ומניעת דליפת מידע רגיש, גם מתחנות הקצה.", "k": "אבטחת AI, Shadow AI, Shadow IT, DLP, דליפת מידע, ChatGPT, Claude, Gemini, תחנות קצה"}, {"t": "הגנת סייבר All-in-One עם SOC 24/7", "d": "מערכת אחת שמגינה על המחשבים והשרתים, מזהה איומים ומגיבה אוטומטית, עם צוות ישראלי שמנטר 24/7.", "k": "EDR, XDR, SOC, SIEM, כופרה, הגנת הפרטיות, משרדי רו״ח, עורכי דין"}, {"t": "עמידה בתיקון 13 לחוק הגנת הפרטיות", "d": "סקר פערים, מיפוי מאגרי מידע ותוכנית עבודה לעמידה בתיקון 13 ובתקני הגנת הפרטיות.", "k": "הגנת הפרטיות, תיקון 13, סקר פערים, רגולציה, מאגרי מידע, ציות"}, {"t": "CISO as a Service", "d": "מנהל אבטחת מידע חיצוני שמטפל בכל היבטי אבטחת המידע של הארגון.", "k": "CISO, מנהל אבטחת מידע, מיקור חוץ, אבטחת מידע"}, {"t": "DPO – ממונה הגנת פרטיות", "d": "ממונה הגנת פרטיות חיצוני לארגון, כנדרש ברגולציה.", "k": "DPO, ממונה הגנת פרטיות, הגנת הפרטיות, תיקון 13"}, {"t": "מבדקי חדירה וסקרי סיכונים", "d": "בדיקות חדירה (PT) וסקרי סיכונים לאיתור חולשות בארגון.", "k": "מבדקי חדירה, PT, סקר סיכונים, חולשות"}, {"t": "אבטחת ענן (SSE) – בלי VPN", "d": "פלטפורמה אחת שמגינה על משתמשים, אפליקציות ענן, מידע ו-AI מכל מקום, בלי VPN.", "k": "SSE, SASE, CASB, DLP, VPN, ענן, אבטחת AI"}, {"t": "הגנה על מסדי נתונים ומידע רגיש", "d": "הגנה על מסדי הנתונים והמידע הרגיש של הארגון, בשרתי החברה או ביישומי ענן.", "k": ""}]}, {"c": "AI", "n": "AI ואוטומציה", "bg": "#FF4FA3", "s": [{"t": "מודרניזציה למערכות ליבה ותיקות בעזרת AI", "d": "החלפה הדרגתית של מערכות ליבה ותיקות (כמו AS/400, RPG, COBOL) בטכנולוגיה מודרנית, בעזרת צוות סוכני AI בפיקוח מהנדסים.", "k": "מודרניזציה, AS400, AS/400, RPG, COBOL, מיינפריים, Legacy, מערכת ליבה, מסכים ירוקים"}, {"t": "AI Gateway – שער מרכזי לכל ה-AI בארגון", "d": "שער מרכזי לכל ה-AI בארגון: שליטה, בקרה ועלויות של מודלים, סוכנים ו-MCP ממקום אחד.", "k": "AI Gateway, LLM, MCP, סוכני AI, Governance, טוקנים, עלויות AI"}, {"t": "עוזר AI לפיתוח ומודרניזציה", "d": "עוזר AI שעובד לצד צוות הפיתוח: מבין קוד, כותב קוד חדש ומשדרג מערכות ישנות, עם דגש על ארגונים גדולים.", "k": "פיתוח, קוד, AI, מודרניזציה, Legacy, Vibe Coding"}, {"t": "קליטת מסמכים אוטומטית", "d": "מזהה סוגי מסמכים (ת״ז, תלושים, אישורי בנק ועוד), מחלץ את המידע ומעביר אותו ישירות למערכת של הארגון.", "k": "OCR, מסמכים, אשראי, פינטק, חילוץ נתונים"}, {"t": "קליטת חשבוניות אוטומטית", "d": "קולט חשבוניות ומסמכים סרוקים ומכניס את השדות ישירות למערכת, בלי הקלדה ידנית.", "k": "חשבוניות, הנהלת חשבונות, Priority, ERP, סריקה"}, {"t": "אוטומציה פיננסית מבוססת AI", "d": "אוטומציה מבוססת AI לתהליכים במחלקת הכספים, שמשתלבת במערכות הליבה של הארגון.", "k": "כספים, אוטומציה, התאמות בנקים, דוחות, ERP, שכר"}, {"t": "אוטומציה לרכש ולוגיסטיקה", "d": "מלווה את תהליך הרכש מקצה לקצה: מבקשת רכש, דרך הצעות מחיר והזמנות, ועד קליטת החשבונית.", "k": "רכש, לוגיסטיקה, שרשרת אספקה, הצעות מחיר, ספקים"}, {"t": "מערכת שו\"ב לניהול נמלים (Port Management)", "d": "פלטפורמה לניהול מחזור החיים של מטען בנמל, מהאונייה ועד המסירה ללקוח.", "k": "נמל, שליטה ובקרה, מטען, לוגיסטיקה, שו״ב"}, {"t": "תיעוד ותמלול פגישות בעזרת AI", "d": "כלי ארגוני לתיעוד פגישות: כל פגישה משויכת לפרויקט, עם תמלול, הקלטה וקבלת הוראות בזמן הפגישה, במספר שפות.", "k": ""}]}, {"c": "INFRA", "n": "תשתיות", "bg": "#111318", "s": [{"t": "פלטפורמת תשתית מאוחדת – חלופה ל-VMware", "d": "פלטפורמה אחת שמאחדת מחשוב, אחסון, וירטואליזציה, גיבוי וענן, כחלופה ל-VMware.", "k": "VMware, Broadcom, HCI, וירטואליזציה, אחסון, DR, דאטה סנטר"}, {"t": "אחסון ותשתיות", "d": "פתרונות אחסון ותשתיות לארגון.", "k": "אחסון, Storage, תשתיות"}, {"t": "אירוח בחוות שרתים", "d": "אירוח שרתים בחוות שרתים מאובטחת.", "k": "אירוח, חוות שרתים, דאטה סנטר, Hosting"}, {"t": "ניטור מאוחד – כל כלי הניטור במקום אחד", "d": "מוצר אחד שמאחד את כל כלי הניטור שקיימים בארגון ובמקומות שונים למקום אחד.", "k": ""}, {"t": "Virtual Patch – הגנה על שרתים מפני פרצות", "d": "המערכת סורקת את השרת ומחילה חוקי הגנה על מערכת ההפעלה והאפליקציות, מפני פרצות אבטחה ידועות וחדשות. כל שרת מקבל מדיניות משלו, לפי החולשות שלו.", "k": ""}]}, {"c": "CLOUD", "n": "ענן", "bg": "#7FD4FF", "s": [{"t": "ניהול עלויות ענן ו-AI (FinOps)", "d": "תמונה מלאה של ההוצאות בכל ענן ועל מודלי AI: לאן הכסף הולך, איפה מבזבזים ואיך לחסוך.", "k": "FinOps, עלויות ענן, AWS, Azure, חיסכון, טוקנים"}, {"t": "בדיקת אבטחת תשתיות ענן", "d": "בדיקה מקצועית שמאתרת תצורות שגויות וסיכוני אבטחה בסביבת הענן, לפי תקני CIS.", "k": "ענן, אבטחת ענן, IAM, CIS, Audit, תצורה"}, {"t": "שירותי ענן", "d": "שירותי ענן לארגונים.", "k": "ענן, Cloud"}]}, {"c": "NET", "n": "תקשורת ורשתות", "bg": "#2EE6A8", "s": [{"t": "ניהול DNS, DHCP וכתובות IP (DDI)", "d": "ניהול אחיד של DNS, DHCP וכתובות IP בכל הסביבות, בארגון ובכל העננים, מממשק אחד.", "k": "DNS, DHCP, IPAM, DDI, היברידי, Multi-Cloud, DNS Security"}, {"t": "קווי תקשורת", "d": "קווי תקשורת לארגונים.", "k": "קווי תקשורת, אינטרנט, קו"}, {"t": "סוויצ׳ים ותשתיות רשת", "d": "סוויצ׳ים וציוד רשת לארגון.", "k": "סוויץ׳, רשת, Switch"}]}, {"c": "BKP", "n": "גיבוי", "bg": "#FFD84D", "s": [{"t": "DRaaS – התאוששות מאסון כשירות", "d": "סנכרון נתונים שוטף לסביבת ענן מרוחקת והקמת שרתים במקרה אסון, בעלות נמוכה.", "k": "DR, DRaaS, התאוששות מאסון, vCloud, גיבוי"}, {"t": "פתרונות גיבוי לארגון", "d": "פתרונות גיבוי לשרתים, לתחנות קצה ולענן.", "k": "גיבוי"}]}, {"c": "DATA", "n": "דאטה ואינטגרציה", "bg": "#C9B8FF", "s": [{"t": "אוטומציה וחיבור בין מערכות", "d": "מחבר בין מערכות הניהול בארגון (ERP, CRM ועוד) כך שיעבירו מידע ביניהן אוטומטית, בענן או בארגון.", "k": "אינטגרציה, אוטומציה, ERP, CRM, Priority, SAP, Salesforce, Monday, ServiceNow"}, {"t": "הזרמת נתונים בזמן אמת", "d": "פלטפורמה שמחברת ומזרימה נתונים מכל המערכות בזמן אמת (Kafka), עם עיבוד, סינון ובקרה.", "k": "Kafka, Data Streaming, Data Lake, Real Time, אינטגרציה, דאטה"}]}, {"c": "SRV", "n": "שירותי IT וייעוץ", "bg": "#B8F03C", "s": [{"t": "שירותי מחשוב ואינטגרציה", "d": "חברת אינטגרציה שנותנת מגוון שירותי מחשוב, כולל NOC וגיבוי.", "k": "אינטגרציה, שירותי מחשוב, NOC, גיבוי, ספק IT"}, {"t": "ייעוץ לשיפור התפעול", "d": "ליווי מעשי של הנהלות לשיפור התפעול, הלוגיסטיקה והמלאי, עם יישום בפועל ולא רק המלצות.", "k": "תפעול, לוגיסטיקה, מלאי, Lean, ERP, ייעוץ, התייעלות"}]}, {"c": "EP", "n": "ציוד קצה", "bg": "#FF8A65", "s": [{"t": "מחשבים ניידים ונייחים, ברזלים, ציוד קצה", "d": "כל מה שצריך בעסק.", "k": "מחשבים, ניידים, לפטופ"}]}];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const all=[];W.forEach(w=>w.s.forEach((s,i)=>all.push({...s,w,id:w.c+i})));
+const picked=new Set();
+const syn=[
+ [/עובד(ת)? חד|מחשב|לפטופ|נייד|מסך|מדפסת|ציוד/,'מחשבים ניידים לפטופ ציוד קצה'],
+ [/מהבית|מרחוק|היברידי|vpn|מלחמה|מילואים/i,'SASE גישה מאובטחת VPN מכל מקום'],
+ [/פריצ|האקר|כופר|וירוס|מתקפ|פישינג|דליפ/,'הגנת סייבר SOC מבדקי חדירה'],
+ [/גיבוי|שחזור|נמחק|אסון/,'גיבוי שחזור'],
+ [/ענן|azure|aws|גוגל|cloud/i,'ענן'],
+ [/פרטיות|תיקון 13|רגולציה|ממונה/,'תיקון 13 פרטיות DPO'],
+ [/chatgpt|gpt|ai|בינה|סוכן|אוטומצ/i,'AI אוטומציה'],
+ [/רשת|wifi|וויפי|אינטרנט|תקשורת|מתג/i,'רשת תקשורת'],
+ [/שרת|דיסק|אחסון|מקום|storage/i,'תשתיות שרתים אחסון'],
+ [/דאטה|נתונים|דוחות|bi|אינטגרצ/i,'דאטה אינטגרציה'],
+ [/ciso|ייעוץ|מנהל אבטחה|ליווי/i,'CISO ייעוץ שירותי IT']];
+const tokens=s=>s.toLowerCase().replace(/[^\u0590-\u05FFa-z0-9 ]/g,' ').split(/\s+/).filter(x=>x.length>1);
+function find(q){let ext=q;syn.forEach(([r,a])=>{if(r.test(q))ext+=' '+a});const qt=tokens(ext);
+ return all.map(s=>{const hay=(s.t+' '+s.k+' '+s.d+' '+s.w.n).toLowerCase();let sc=0;qt.forEach(t=>{if(hay.includes(t))sc+=(s.k.toLowerCase().includes(t)||s.t.toLowerCase().includes(t))?2:1});return [sc,s]}).filter(x=>x[0]>1).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1])}
+const open={SEC:'אבטחה זה לא משהו שדוחים למחר 🔐',AI:'אוהבת את הכיוון, AI זה בדיוק המגרש שלי 🤖',INFRA:'תשתית טובה זה כמו יסודות של בניין 🏗️',CLOUD:'לענן? אני כבר שם ☁️',NET:'בלי רשת טובה גם הפתרון הכי טוב לא עובד 📶',BKP:'גיבוי זה הדבר שכולם נזכרים בו יום אחד מאוחר מדי 😅',DATA:'דאטה מסודרת = החלטות טובות יותר 📊',SRV:'לפעמים צריך פשוט מישהו טוב לצידך 🤝',EP:'אין זמן לסבב הצעות מחיר 😉'};
+let speak=false,talkT=0;
+let tts=null;
+function say(txt){if(!speak)return;if(tts){talkT=Date.now()+60000;tts.speak(txt).catch(()=>{}).finally(()=>talkT=0);return}if(!('speechSynthesis' in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt.replace(/[^\u0590-\u05FFa-zA-Z0-9 ,.?!:-]/g,''));u.lang='he-IL';const v=speechSynthesis.getVoices().find(v=>/he/i.test(v.lang));if(v)u.voice=v;u.rate=1.05;u.pitch=1.1;u.onstart=()=>talkT=Date.now()+60000;u.onend=()=>talkT=0;speechSynthesis.speak(u)}catch(e){}}
+const log=$('log');
+function add(html,cls){const d=document.createElement('div');d.className=cls;d.innerHTML=html;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function mia(txt,after){$('panel').classList.add('chat');const d=add('<span class="dots"><i></i><i></i><i></i></span>','m');talkT=Date.now()+900+txt.length*35;
+ setTimeout(()=>{d.textContent=txt;log.scrollTop=log.scrollHeight;say(txt);after&&after()},800)}
+function cards(list){const d=add(list.map(s=>`<div class="card${picked.has(s.id)?' on':''}" style="--c:${s.w.bg};--t:${['SEC','INFRA'].includes(s.w.c)?'#fff':'#111318'}"><span class="tg"><i style="background:${s.w.bg}"></i>${esc(s.w.n)}</span><b>${esc(s.t)}</b><small>${esc(s.d)}</small><button class="add" type="button" data-id="${s.id}">${picked.has(s.id)?'✓ נוסף לרשימה':'ספרו לי עוד ←'}</button></div>`).join(''),'cards')}
+function cta(){add('<button class="go" type="button" data-go>חזרו אלי ←</button><small><b>✓</b> בלי ספאם · בלי רשימות תפוצה</small>','cta')}
+function answer(q){const t=q.trim();if(!t)return;add(esc(t),'u');$('q').value='';hist.push({role:'user',content:t});
+ if(smart&&!/^(היי|שלום|הי|אהלן)$/.test(t))return ask(t);
+ if(/^(היי|שלום|הי|בוקר|ערב|מה נשמע|אהלן)/.test(t)&&t.length<20)return mia('היי! כיף שבאת 😊 ספרו לי מה קורה אצלכם בארגון, ואני כבר אמצא את מה שמתאים.');
+ if(/מחיר|עולה|עלות|כמה/.test(t))return mia('מחירים תלויים בגודל הארגון ובצורך, אז אני לא אזרוק מספר באוויר 🙂 מומחה מטעמנו יחזור אליך עם הצעה מסודרת. רוצה?',cta);
+ if(/מי את|רובוט|אמיתי|בוט/.test(t))return mia('אני מיה, עוזרת דיגיטלית חכמה 🤖 לא בן אדם, אבל מכירה כל פתרון במרקטפלייס בעל פה. מה מחפשים?');
+ if(/תודה|מעולה|אחלה|סבבה/.test(t))return mia(picked.size?'בכיף! רוצה שמומחה יחזור אליך עם כל מה שסימנת?':'בשמחה! יש עוד משהו שמעסיק אותך?',picked.size?cta:null);
+ if(smart)return ask(t);
+ const r=find(t);
+ if(!r.length)return mia('שאלה טובה! אין לי עדיין פתרון מוכן בדיוק לזה, אבל המומחים שלנו בטוח ימצאו. רוצה שיחזרו אליך?',cta);
+ mia((open[r[0].w.c]||'מצאתי משהו בשבילך')+' תראה מה מצאתי לך:',()=>setTimeout(()=>cards(r),250))}
+$('f').addEventListener('submit',e=>{e.preventDefault();answer($('q').value)});
+const ex=[['EP','עובד חדש מתחיל ביום ראשון ואין לו מחשב'],['SEC','העובדים עובדים מהבית ואני חושש מדליפת מידע'],['AI','העובדים משתמשים ב-ChatGPT בלי שליטה'],['BKP','מה קורה אם נתקפים בכופרה?']];
+const col=c=>W.find(w=>w.c===c).bg;
+$('chips').innerHTML=ex.map(([c,t])=>`<button type="button" data-q="${esc(t)}"><i style="background:${col(c)}"></i>${esc(t)}</button>`).join('');
+$('worlds').innerHTML+=W.map(w=>`<button type="button" data-w="${w.c}" style="background:${w.bg};color:${['SEC','INFRA'].includes(w.c)?'#fff':'#111318'}">${w.c}</button>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.q)answer(b.dataset.q);
+ if(b.dataset.w){const w=W.find(x=>x.c===b.dataset.w);add(esc(w.n),'u');mia((open[w.c]||'')+' הנה הפתרונות ב'+w.n+':',()=>setTimeout(()=>cards(all.filter(s=>s.w===w).slice(0,4)),250))}
+ if(b.dataset.id){const id=b.dataset.id,on=!picked.has(id);on?picked.add(id):picked.delete(id);document.querySelectorAll(`[data-id="${id}"]`).forEach(x=>{x.textContent=on?'✓ נוסף לרשימה':'ספרו לי עוד ←';x.closest('.card').classList.toggle('on',on)});$('cnt').textContent=picked.size;
+  if(on&&picked.size===1)setTimeout(()=>mia('בחירה מצוינת! 👌 רוצה שמומחה יחזור אליך עוד היום עם השוואה מסודרת?',cta),400)}
+ if(b.hasAttribute('data-go')||b.id==='my')form();
+ if(b.id==='snd'){speak=!speak;b.setAttribute('aria-pressed',speak);b.textContent=speak?'🔊 קול פועל':'🔈 קול כבוי';if(speak)say('היי, אני מיה!');else{try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}}
+ if(b.dataset.close!==undefined)$('dlg').close()});
+function form(){const p=all.filter(s=>picked.has(s.id));
+ $('dlgIn').innerHTML=`<h2>חזרו אלי</h2><p>${p.length?'הפתרונות שסימנת:':'עוד לא סימנת פתרונות, וזה בסדר גמור.'}</p><div class="picked">${p.map(s=>`<span>${esc(s.t)}</span>`).join('')}</div>
+ <form id="lf"><label>שם מלא<input id="ln" required></label><label>טלפון<input id="lp" type="tel" required></label><label>מייל ארגוני<input id="le" type="email"></label>
+ <div class="row"><button class="go">חזרו אלי ←</button><button type="button" class="x" data-close>ביטול</button></div><p style="margin-top:10px">✓ בלי ספאם · בלי רשימות תפוצה</p></form>`;
+ $('dlg').showModal();$('lf').addEventListener('submit',e=>{e.preventDefault();$('dlgIn').innerHTML='<div class="ok"><div>✓</div><h2>זו הדמיה, לא נשלח כלום</h2><p>באתר האמיתי, כאן מומחה מקבל את הבקשה וחוזר אליך.</p><button class="go" type="button" data-close>סגירה</button></div>';
+  setTimeout(()=>mia('מעולה! 🎉 מומחה מטעמנו יחזור אליך בקרוב. בינתיים אני כאן אם עולה עוד משהו.'),300)})}
+
+let smart=null,hist=[];
+const cat=all.map(s=>`${s.id} | ${s.w.n} | ${s.t} | ${s.d}`).join('\n');
+const SYS=`את מיה, העוזרת הדיגיטלית של Market.IT, מרקטפלייס פתרונות IT למנהלי IT בישראל, מבית מיטוב מכירות.
+אופי: חייכנית, שנונה, חמה, קצת הומור, אבל תמיד מקצועית וממוקדת. משפטים קצרים (עד 2-3 משפטים). עברית בלבד. פני לגולש בלשון זכר/נקבה ניטרלית ככל האפשר.
+מטרה: להבין את הצורך, להציע עד 3 פתרונות מהקטלוג בלבד, ולהוביל בעדינות ל"חזרו אלי" (מומחה מטעמנו חוזר אליך).
+חוקים: אל תמציאי פתרונות, מחירים או שמות ספקים. אל תבקשי פרטים אישיים בצ'אט (שם, טלפון ומייל ממלאים רק בטופס "חזרו אלי"). אם אין פתרון מתאים, אמרי שמומחה ימצא והציעי חזרו אלי. שאלה לא קשורה ל-IT: עני בחיוך במשפט אחד והחזירי לנושא.
+קטלוג (id | עולם | פתרון | תיאור):
+${cat}
+החזירי JSON בלבד: {"reply":"טקסט התשובה","ids":["id",...],"cta":true/false}. cta=true כשמתאים להציע שמומחה יחזור.`;
+async function ask(t){$('panel').classList.add('chat');const d=add('<span class="dots"><i></i><i></i><i></i></span>','m');talkT=Date.now()+4000;
+ try{const conv=hist.slice(-10).map(m=>(m.role==='user'?'גולש: ':'מיה: ')+m.content).join('\n');
+  const v=await smart.json(SYS+'\n\nהשיחה עד כה:\n'+conv+'\n\nתשובת מיה (JSON):',{modelTier:'default',cache:false});
+  const reply=String(v&&v.reply||'סליחה, לא הבנתי עד הסוף. אפשר לנסח אחרת?');d.textContent=reply;hist.push({role:'assistant',content:reply});talkT=Date.now()+900+reply.length*35;say(reply);log.scrollTop=log.scrollHeight;
+  const ids=(Array.isArray(v&&v.ids)?v.ids:[]).map(String);const list=all.filter(s=>ids.includes(s.id)).slice(0,3);
+  setTimeout(()=>{if(list.length)cards(list);if(v&&v.cta)cta()},250)}
+ catch(e){d.remove();if(e&&e.code==='not_granted'){smart=null}const r=find(t);if(r.length)mia((open[r[0].w.c]||'מצאתי משהו בשבילך')+' תראה מה מצאתי לך:',()=>setTimeout(()=>cards(r),250));else mia('אין לי עדיין פתרון מוכן בדיוק לזה, אבל המומחים שלנו בטוח ימצאו. רוצה שיחזרו אליך?',cta)}}
+(async()=>{const c=window.claude;if(!c||!c.use)return;
+ try{smart=await c.use('sample')}catch(e){}
+ try{tts=await c.use('tts')}catch(e){}
+ try{const dct=await c.use('dictation');if(dct){const mb=$('mic');mb.hidden=false;let base='',on=false;
+  dct.onPartial(({text})=>{$('q').value=(base+' '+text).trim()});dct.onFinal(({text})=>{base=(base+' '+text).trim();$('q').value=base});
+  dct.onState(({state})=>{on=state==='listening';mb.classList.toggle('rec',on);if(!on&&base){answer(base);base=''}});
+  mb.addEventListener('click',()=>{if(on){dct.stop().catch(()=>{});return}base='';dct.start().catch(()=>{})})}}catch(e){}})();
+
+(()=>{if(window.claude&&window.claude.use)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
+ const mb=$('mic');mb.hidden=false;let r=null,on=false,txt='';
+ mb.addEventListener('click',()=>{if(on){r.stop();return}r=new SR();r.lang='he-IL';r.interimResults=true;txt='';
+  r.onresult=e=>{let f='',p='';for(const x of e.results)(x.isFinal?(f+=x[0].transcript):(p+=x[0].transcript));txt=f;$('q').value=(f+p).trim()};
+  r.onstart=()=>{on=true;mb.classList.add('rec')};r.onend=()=>{on=false;mb.classList.remove('rec');const t=$('q').value.trim();if(t)answer(t)};r.onerror=()=>{};try{r.start()}catch(e){}})})();
+const C=['#5B2EFF','#FF4FA3','#FF8A65','#FFD84D','#B8F03C','#2EE6A8','#7FD4FF','#C9B8FF'],N=48;
+$('bars').innerHTML=Array.from({length:N},(_,i)=>`<rect x="98.5" y="8" width="3" height="6" rx="1.5" transform="rotate(${i*360/N} 100 100)" fill="${C[Math.floor(i/6)]}"/>`).join('');
+const R=[...$('bars').children],orb=$('orb'),sm=$('smile');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tick(){const t=performance.now()/1000,talk=Date.now()<talkT;orb.classList.toggle('talk',talk);
+ R.forEach((r,i)=>{const h=talk?6+16*Math.abs(Math.sin(t*8+i*.7)*Math.cos(t*3+i*.23)):4;r.setAttribute('height',h.toFixed(1));r.setAttribute('y',(11-h/2).toFixed(1));r.style.opacity=talk?1:.3});
+ sm.setAttribute('d',`M4 3 Q22 ${talk?9+6*Math.abs(Math.sin(t*11)):15} 40 3`);if(!still)requestAnimationFrame(tick)}
+tick();
+}
+</script></body></html>
