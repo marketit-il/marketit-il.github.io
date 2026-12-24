@@ -20,7 +20,7 @@
 function toUrl(o){if(/wav/i.test(o.mime))return 'data:audio/wav;base64,'+o.audio;const b=atob(o.audio),n=b.length,rate=+((o.mime.match(/rate=(\d+)/)||[])[1]||24000);const buf=new ArrayBuffer(44+n),v=new DataView(buf);const w=(o2,str)=>{for(let k=0;k<str.length;k++)v.setUint8(o2+k,str.charCodeAt(k))};
  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n,true);
  const u8=new Uint8Array(buf,44);for(let k=0;k<n;k++)u8[k]=b.charCodeAt(k);return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}))}
-const C={};let cur=null;const sel=localStorage.getItem('hilaVoice')||'Kore';
+const C={};let cur=null;const sel=localStorage.getItem('hilaVoice')||'Sulafat';
 function mark(v){document.querySelectorAll('.vc').forEach(c=>{c.classList.toggle('sel',c.dataset.v===v);c.querySelector('.pick').textContent=c.dataset.v===v?'✓ הקול שנבחר':'לבחור את הקול הזה'})}mark(sel);
 document.querySelectorAll('.vc').forEach(c=>{const v=c.dataset.v,ring=c.querySelector('.ring'),b=c.querySelector('.pl');
  c.querySelector('.pick').onclick=()=>{localStorage.setItem('hilaVoice',v);mark(v)};
