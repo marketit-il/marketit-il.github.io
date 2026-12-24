@@ -79,7 +79,7 @@ dialog input{width:100%;border:1.5px solid #DADDE2;border-radius:11px;padding:10
 .wE .w:hover b{transform:translateY(-3px);box-shadow:0 10px 18px -8px var(--c)}.wE .w.on b{box-shadow:0 0 0 3px #fff,0 0 0 5px #111318}.wE .w.on em{font-weight:900}
 @media(max-width:1000px){.wA,.wB{grid-template-columns:repeat(5,minmax(0,1fr))}.wE{grid-template-columns:repeat(5,minmax(0,1fr))}.wD{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:84px}}
 @media(max-width:600px){.wA,.wB,.wE{grid-template-columns:repeat(3,minmax(0,1fr))}.wD{grid-template-columns:repeat(3,minmax(0,1fr))}.wD .w:first-child{grid-column:span 3;grid-row:span 1}.wD .w:first-child b{font-size:26px}}
-.ph2{position:relative;display:block;width:100%;height:100%}.ph2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph2 .bk{opacity:0;animation:bk 4.6s infinite}@keyframes bk{0%,92%,97.5%,100%{opacity:0}93.5%,96%{opacity:1}}.fp{transition:transform .3s}@keyframes nod{to{transform:scale(1.06) translateY(-1px)}}.c,.c:hover{--c:#111318!important;--t:#fff!important}.c:hover{border-color:#C9CDD4}.tg i{background:#111318}.add svg{color:#111318}.sol h2 i{background:#111318!important}.tray{opacity:0;pointer-events:none;transform:translate(-50%,130%);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}.tray.vis{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.ph2{position:relative;display:block;width:100%;height:100%}.ph2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.ph2 .bk{opacity:0;animation:bk 4.6s infinite}@keyframes bk{0%,92%,97.5%,100%{opacity:0}93.5%,96%{opacity:1}}.fp{transition:transform .3s}@keyframes nod{to{transform:scale(1.06) translateY(-1px)}}.c,.c:hover{--c:#111318!important;--t:#fff!important}.c:hover{border-color:#C9CDD4}.tg i{background:#111318}.add svg{color:#111318}.sol h2 i{background:#111318!important}.dots{display:inline-flex;gap:4px}.dots i{width:7px;height:7px;border-radius:50%;background:#9A9EAA;animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}@keyframes dt{50%{transform:translateY(-4px);opacity:.5}}.tray{opacity:0;pointer-events:none;transform:translate(-50%,130%);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}.tray.vis{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .hero2{display:flex;flex-direction:column;align-items:center;text-align:center;padding:64px 0 34px}.hero2 h1{font-size:clamp(34px,4.4vw,58px)}
 .hero2 .srch{width:min(820px,100%);margin-top:34px;text-align:right}
 .glow{position:absolute;inset:-18px -10px;border-radius:999px;background:conic-gradient(from var(--a),#5B2EFF,#FF4FA3,#FFD84D,#2EE6A8,#7FD4FF,#5B2EFF);filter:blur(26px);opacity:.35;animation:spin 6s linear infinite;pointer-events:none}
@@ -141,13 +141,22 @@ const log=$('log');function add(h,c){$('ans').classList.add('open');const d=docu
 function hila(txt,after){const d=add('· · ·','m');talk(900+txt.length*40);setTimeout(()=>{d.textContent=txt;log.scrollTop=log.scrollHeight;say(txt);after&&after()},650)}
 function mc(list){add(list.map(card).join(''),'mc')}
 function ctaMsg(){add('<button class="cta" type="button" data-go style="height:42px;font-size:14px">חזרו אלי <span>←</span></button>','m')}
-function answer(q){const t=q.trim();if(!t)return;add(esc(t),'u');$('q').value='';
+function local(t){
  if(/^(היי|שלום|הי|בוקר|ערב|מה נשמע|אהלן)/.test(t)&&t.length<20)return hila('היי, נעים מאוד! ספרו לי מה קורה אצלכם בארגון, ואמצא את מה שמתאים.');
  if(/מחיר|עולה|עלות|כמה/.test(t))return hila('מחירים תלויים בגודל הארגון ובצורך, אז לא אזרוק מספר באוויר 🙂 מומחה מטעמנו יחזור אליך עם הצעה מסודרת. רוצה?',ctaMsg);
  if(/מי את|רובוט|אמיתי|בוט/.test(t))return hila('אני הילה, עוזרת דיגיטלית. לא בן אדם, אבל מכירה כל פתרון כאן בעל פה. מה מחפשים?');
  if(/תודה|מעולה|אחלה|סבבה/.test(t))return hila(picked.size?'בכיף! רוצה שמומחה יחזור אליך עם כל מה שסימנת?':'בשמחה! יש עוד משהו שמעסיק אותך?',picked.size?ctaMsg:null);
  const r=find(t);if(!r.length)return hila('שאלה טובה. אין לי עדיין פתרון מוכן בדיוק לזה, אבל המומחים שלנו ימצאו. רוצה שיחזרו אליך?',ctaMsg);
  hila((open[r[0].w.c]||'מצאתי משהו בשבילך.')+' הנה מה שמתאים:',()=>setTimeout(()=>mc(r),200))}
+const AIURL='https://script.google.com/macros/s/AKfycbzWZYoR2gXtcpppYj-3VnpDTIFN873zyI8suohfxuHgTc67zhQ8XYsqgbKH041iaYwZ/exec';
+const CAT=all.map(s=>s.id+'|'+s.t+'|'+s.w.n).join('\n');const HIS=[];let busy=false;
+function answer(q){const t=q.trim();if(!t||busy)return;add(esc(t),'u');$('q').value='';$('ph').style.display='';busy=true;
+ const d=add('<span class="dots"><i></i><i></i><i></i></span>','m');talk(4000);
+ const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),20000);
+ fetch(AIURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({_t:'ai',q:t,history:HIS.slice(-8),catalog:CAT}),signal:ctl.signal})
+ .then(r=>r.json()).then(o=>{clearTimeout(to);if(!o||!o.ok||!o.reply)throw 0;busy=false;d.textContent=o.reply;talk(900+o.reply.length*40);say(o.reply);HIS.push({r:'u',t:t},{r:'m',t:o.reply});
+  const list=(o.ids||[]).map(id=>all.find(s=>s.id===id)).filter(Boolean);if(list.length)setTimeout(()=>mc(list),250);if(o.cta)setTimeout(ctaMsg,350);log.scrollTop=log.scrollHeight})
+ .catch(()=>{clearTimeout(to);busy=false;d.remove();local(t)})}
 $('f').addEventListener('submit',e=>{e.preventDefault();answer($('q').value)});
 (()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const mb=$('mic');mb.hidden=false;let r=null,on=false;
  mb.addEventListener('click',()=>{if(on){r.stop();return}r=new SR();r.lang='he-IL';r.interimResults=true;r.onresult=e=>{let s='';for(const x of e.results)s+=x[0].transcript;$('q').value=s.trim()};
