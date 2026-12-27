@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>TechMatch – הבחירה שלי</title>
+<meta name="description" content="כל פתרונות ה-IT לארגון במקום אחד. מסתובבים בין עולמות ה-IT, מסמנים מה מעניין, ומקבלים מידע רק על מה שבחרתם.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TechMatch">
+<meta property="og:title" content="TechMatch – חיפשת? מצאת">
+<meta property="og:description" content="כל הפתרונות הטכנולוגיים שהארגון שלך צריך. במקום אחד.">
+<meta property="og:image" content="https://market.mituvit360.co.il/og-techmatch.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://market.mituvit360.co.il/">
+<meta property="og:locale" content="he_IL">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&amp;family=Bricolage+Grotesque:opsz,wght@12..96,800&amp;family=Noto+Sans+Hebrew:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#111318}a:hover{color:#5B2EFF}
+button,input{font-family:inherit}
+</style>
+
+<style>body{margin:0;background:#EEF0F3}</style>
+</head>
+<body><div style="background:#111318;color:#fff;font:13px Arial;padding:7px 14px"><b style="background:#FFD84D;color:#111318;border-radius:6px;padding:1px 8px">הדמיה</b> הטופס כאן לא שולח כלום</div>
+<div id="dc-root"></div>
+<template id="dc-template">
+
+<div dir="rtl" style="width: 100%; max-width: 520px; margin: 0 auto; min-height: 100vh; box-sizing: border-box; background: #EEF0F3; color: #111318; font-family: 'Noto Sans Hebrew', system-ui, sans-serif; display: flex; flex-direction: column; gap: 16px; padding-bottom: 28px">
+
+<div style="padding: 14px 16px 0; display: flex; justify-content: space-between; align-items: center">
+<a href="index.html" style="min-height: 44px; display: flex; align-items: center; gap: 6px; text-decoration: none; font-size: 15px; font-weight: 800">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
+חזרה לעולמות
+</a>
+<a href="index.html" aria-label="TechMatch, לדף הבית" style="text-decoration:none;color:#111318;direction:ltr;display:inline-block;line-height:1"><span style="display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:24px;letter-spacing:-.02em;position:relative">TechMatch<span style="position:absolute;left:0;right:0;bottom:-3px;height:3px;border-radius:9px;background:linear-gradient(90deg,#5B2EFF,#FF4FA3,#111318,#7FD4FF,#2EE6A8,#FFD84D,#C9B8FF,#B8F03C,#FF8A65)"></span></span></a>
+</div>
+
+<sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+<section style="margin: 0 14px; background: #FFFFFF; padding: 18px 16px 26px; display: flex; flex-direction: column; gap: 10px; border-radius: 22px">
+<div style="display: flex; justify-content: space-between; align-items: baseline">
+<h1 style="margin: 0; font-size: 26px; font-weight: 900; line-height: 1.15">הפתרונות שמעניינים אותך</h1>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5A5E6A; direction: ltr">{{today}}</span>
+</div>
+<sc-for list="{{items}}" as="it" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1.5px dashed #C9CDD6">
+<span style="{{it.box}}"></span>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+<b style="font-size: 15px; line-height: 1.25">{{it.title}}</b>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5A5E6A; direction: ltr; text-align: right">{{it.meta}}</span>
+</div>
+<button type="button" data-ev="remove" data-d="{{it.title}}" onClick="{{it.remove}}" aria-label="{{it.aria}}" style="width: 44px; height: 44px; flex: 0 0 44px; border-radius: 12px; border: 2px solid #D9DCE3; background: #FFFFFF; color: #111318; font-size: 20px; font-weight: 800; cursor: pointer">×</button>
+</div>
+</sc-for>
+<div style="display: flex; justify-content: space-between; font-size: 15px; font-weight: 700; padding-top: 4px"><span>{{countLine}}</span><span></span></div>
+
+</section>
+
+
+<section style="padding: 10px 16px 0; display: flex; flex-direction: column; gap: 10px">
+<div style="align-self: stretch; display: flex; align-items: flex-start; gap: 10px; background: #F4F2FF; border-radius: 16px; padding: 12px 14px; font-size: 14.5px; font-weight: 700; color: #111318; line-height: 1.5; text-align: right; justify-content: center"><svg aria-hidden="true" width="18" height="18" style="flex: 0 0 18px; margin-top: 3px" viewBox="0 0 24 24" fill="none" stroke="#5B2EFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"></path></svg><span>בוחרים, ומומחה מטעמנו חוזר אליך עם כל המידע.<br><b style="color: #5B2EFF">בלי ספאם, בלי רשימות תפוצה.</b></span></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="c-name" style="font-size: 14px; font-weight: 700">שם מלא</label><input id="c-name" type="text" autocomplete="name" style="height: 50px; border: 2px solid #D9DCE3; border-radius: 14px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #111318"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="c-mail" style="font-size: 14px; font-weight: 700">מייל</label><input id="c-mail" type="email" autocomplete="email" dir="ltr" style="height: 50px; border: 2px solid #D9DCE3; border-radius: 14px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #111318"></div>
+<div style="display: flex; flex-direction: column; gap: 4px"><label for="c-phone" style="font-size: 14px; font-weight: 700">טלפון</label><input id="c-phone" type="tel" autocomplete="tel" dir="ltr" style="height: 50px; border: 2px solid #D9DCE3; border-radius: 14px; padding: 0 12px; font-size: 16px; background: #FFFFFF; color: #111318"></div>
+<label style="display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.45; color: #3A3D46; min-height: 44px">
+<input id="c-ok" type="checkbox" style="width: 22px; height: 22px; margin: 1px 0 0; flex: 0 0 22px; accent-color: #5B2EFF">
+<span>בהשארת פרטיי אני מאשר/ת למיטוב מכירות ליצור עמי קשר לצורך בירור צרכיי והצגת פתרונות טכנולוגיים רלוונטיים. ידוע לי כי פרטיי לא יועברו לספק חיצוני ללא קבלת אישורי מראש. קראתי את <a href="../../privacy.html" target="_blank" style="color: #5B2EFF; font-weight: 700">מדיניות הפרטיות</a>.</span>
+</label>
+<sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 14px; font-weight: 700; color: #C62828">{{err}}</span></sc-if>
+<div style="display:flex;gap:10px;align-items:flex-start;background:#F1EEFF;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14.5px;line-height:1.55;color:#111318"><span style="font-size:18px;line-height:1.2">🕐</span><div><b style="display:block;font-weight:800">מה קורה אחרי?</b>נחזור אליך תוך יום עסקים עם הפרטים על הפתרון שבחרת.<br>הפרטים שלך לא עוברים לאף ספק בלי האישור שלך.</div></div><button type="button" onClick="{{send}}" style="min-height: 58px; border-radius: 16px; border: none; background: #5B2EFF; color: #FFFFFF; font-size: 18px; font-weight: 900; cursor: pointer">{{sendLabel}}</button>
+</section>
+</sc-if>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+<section style="margin: 6px 14px 0; background: #FFFFFF; padding: 22px 18px 30px; display: flex; flex-direction: column; gap: 14px; border-radius: 4px">
+<h1 style="margin: 0; font-size: 34px; font-weight: 900; line-height: 1.05">הבקשה התקבלה.</h1>
+<span style="font-size: 16px; color: #3A3D46">{{doneLine}}</span>
+<div style="display: flex">
+<sc-for list="{{doneBoxes}}" as="d" hint-placeholder-count="3">
+<span style="{{d}}"></span>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 3px solid #111318">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="3">
+<div style="display: flex; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1.5px dashed #C9CDD6; font-size: 15px"><b>{{s.t}}</b><span style="color: #3A3D46; text-align: left">{{s.d}}</span></div>
+</sc-for>
+</div>
+<a href="index.html" style="min-height: 54px; border-radius: 16px; background: #111318; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800">להמשיך לסייר</a>
+</section>
+</sc-if>
+</div>
+</template>
+<script src="../../dc-runtime.js"></script>
+
+<script>
+
+
+// שליחת ליד: נשמר בגיליון הלידים ונשלח למייל (Google Apps Script)
+const MIT_URL = 'about:blank'; // הדמיה: לא נשלח כלום
+function mitVal(id) { const el = document.getElementById(id); return el ? (el.type === 'checkbox' ? el.checked : el.value.trim()) : ''; }
+function mitCheck(p) {
+  const need = [['name', 'שם מלא'], ['mail', 'מייל'], ['phone', 'טלפון']];
+  const miss = need.filter((f) => !mitVal(p + '-' + f[0])).map((f) => f[1]);
+  if (miss.length) return 'כל השדות חובה. חסר: ' + miss.join(', ');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mitVal(p + '-mail'))) return 'כתובת המייל לא נראית תקינה';
+  if (mitVal(p + '-phone').replace(/\D/g, '').length < 9) return 'מספר הטלפון לא נראה תקין';
+  if (!mitVal(p + '-ok')) return 'נא לסמן את תיבת האישור';
+  return '';
+}
+function mitSend(subject, fields) {
+  const body = Object.assign({ _subject: subject }, fields);
+  return Promise.resolve({ json: () => ({ ok: true }) })
+    .then((r) => r.json())
+    .then((j) => { if (!j || j.ok !== true) throw new Error('send'); return j; });
+}
+function mitNow() { const d = new Date(); return d.toLocaleDateString('he-IL') + ' ' + d.toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' }); }
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const REPS = { hagit: 'חגית', pinzi: 'פינצי', shirli: 'שירלי', edna: 'עדנה', mazi: 'מזי', talya: 'טליה', mituv: '' };
+    let rep = '';
+    try {
+      const u = new URLSearchParams(window.location.search).get('rep');
+      if (u) { localStorage.setItem('demo5-rep', u); rep = u; } else { rep = localStorage.getItem('demo5-rep') || ''; }
+    } catch (e) { rep = ''; }
+    const repName = rep ? (rep in REPS ? REPS[rep] : decodeURIComponent(rep)) : '';
+    let ids = [], info = {};
+    try { ids = JSON.parse(localStorage.getItem('demo5-cart') || '[]'); info = JSON.parse(localStorage.getItem('demo5-cart-info') || '{}'); } catch (e) {}
+    const all = ids.filter((id) => info[id]).map((id) => ({ id, ...info[id], meta: info[id].code || '' }));
+    const removed = st.removed || [];
+    const list = all.filter((x) => removed.indexOf(x.id) < 0);
+    const boxCss = (bg, k) => 'width: 26px; height: 32px; flex: 0 0 26px; border-radius: 3px; background: ' + bg + (k != null ? '; border: 2px solid #FFFFFF; margin-left: ' + (k ? '-8px' : '0') : '');
+    const items = list.map((x) => ({ ...x, box: boxCss(x.bg), aria: 'הסרת ' + x.title, remove: () => { const r = removed.concat([x.id]); try { localStorage.setItem('demo5-cart', JSON.stringify(ids.filter((i) => r.indexOf(i) < 0))); } catch (e) {} this.setState({ removed: r }); } }));
+    const mode = st.mode || 'meet';
+    const modes = [
+      { id: 'meet', label: 'פגישת ייעוץ של 30 דקות' },
+      { id: 'call', label: 'תחזרו אלי לשיחה של כמה דקות' },
+      { id: 'mail', label: 'מייל מקדים' }
+    ].map((m) => {
+      const on = m.id === mode;
+      return {
+        ...m,
+        style: 'min-height: 64px; border-radius: 16px; padding: 10px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; background: #FFFFFF; color: #111318; border: 2px solid ' + (on ? '#5B2EFF' : '#D9DCE3'),
+        radio: 'width: 22px; height: 22px; flex: 0 0 22px; border-radius: 50%; box-sizing: border-box; border: ' + (on ? '7px solid #5B2EFF' : '2px solid #9AA0AD'),
+        pick: () => this.setState({ mode: m.id })
+      };
+    });
+    const n = list.length;
+    const nText = n === 1 ? 'פתרון אחד' : n + ' פתרונות';
+    const modeText = { meet: 'לתיאום פגישת ייעוץ', call: 'לשיחה קצרה', mail: 'במייל מקדים' }[mode];
+    return {
+      today: (() => { const d = new Date(); return String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getFullYear()).slice(2); })(),
+      items, modes,
+      countLine: nText,
+      notSent: !st.sent, sent: !!st.sent,
+      hasErr: !!st.err, err: st.err || '',
+      sendLabel: st.busy ? 'שולחים...' : 'תחזרו אלי',
+      send: () => {
+        if (st.busy) return;
+        if (!n) { this.setState({ err: 'עוד לא בחרת פתרונות. חזרו לעולמות ולחצו "ספרו לי עוד".' }); return; }
+        const e = mitCheck('c'); if (e) { this.setState({ err: e }); return; }
+        this.setState({ busy: true, err: '' });
+        const names = list.map((x) => x.title);
+        mitSend('ליד חדש בנושא: ' + names.join(', '), {
+          'סוג פנייה': 'בקשת מידע על פתרונות',
+          'פתרונות שנבחרו': list.map((x) => x.title).join(' | '),
+          'איך להמשיך': 'תחזרו אלי',
+          'שם מלא': mitVal('c-name'), 'תפקיד': '', 'ארגון': '',
+          'מייל': mitVal('c-mail'), 'טלפון': mitVal('c-phone'),
+          'נציגה': repName || (rep === 'mituv' ? 'מיטוב (קישור כללי של החברה)' : 'ללא (קישור כללי)'), 'אישור יצירת קשר': 'כן', 'נוסח האישור': 'בהשארת פרטיי אני מאשר/ת למיטוב מכירות ליצור עמי קשר לצורך בירור צרכיי והצגת פתרונות טכנולוגיים רלוונטיים. ידוע לי כי פרטיי לא יועברו לספק חיצוני ללא קבלת אישורי מראש. קראתי את מדיניות הפרטיות.', 'תאריך ושעה': mitNow()
+        }).then(() => {
+          window.mitTrack && window.mitTrack('lead', 'בקשת מידע על פתרונות', list.length);
+          try { localStorage.setItem('demo5-cart', '[]'); } catch (x) {}
+          this.setState({ sent: true, busy: false });
+        }).catch(() => this.setState({ busy: false, err: 'השליחה לא הצליחה. בדקו את החיבור לאינטרנט ונסו שוב.' }));
+      },
+      hasRep: !!repName, repName, repInitial: repName ? repName.charAt(0) : '',
+      doneLine: 'נחזור אליכם בהקדם לגבי הפתרונות שבחרתם.',
+      doneBoxes: list.map((x, k) => boxCss(x.bg, k)),
+      steps: [
+        { t: 'שיחה קצרה', d: 'בזמן שנוח לכם' },
+        { t: 'ההחלטה', d: 'שלכם. בלי לחץ.' }
+      ]
+    };
+  }
+}
+
+mountDC(Component, {});
+</script>
+
+</body>
+</html>
