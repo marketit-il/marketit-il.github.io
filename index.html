@@ -146,6 +146,7 @@ function card(s){const on=picked.has(s.id);return `<div class="c${on?' on':''}" 
 function drawWorlds(){const one=W.map(w=>`<button class="wt${w===cur?' on':''}" type="button" data-w="${w.c}" style="--c:${w.bg};--t:${dark(w.c)?'#fff':'#111318'}"><b>${w.c}</b><em>${esc(w.n)}</em></button>`).join('');$('worlds').innerHTML=one+one+one+one}
 const EX=['העובדים משתמשים ב-ChatGPT בלי שליטה','עובד חדש מתחיל ואין לו מחשב','מה קורה אם נתקפים בכופרה?','צריך לעמוד בתיקון 13 לפרטיות','עובדים מהבית, חושש מדליפת מידע'];let ei=0,ci=0,del=false;
 (function typ(){const ph=$('ph');if(!ph)return;const t=EX[ei];ph.textContent='למשל: '+t.slice(0,ci);ph.style.display=$('q').value?'none':'';if(!del){ci++;if(ci>t.length){del=true;return setTimeout(typ,2200)}}else{ci-=2;if(ci<=0){ci=0;del=false;ei=(ei+1)%EX.length}}setTimeout(typ,del?25:55)})();
+{let ho=false;$('q').addEventListener('focus',()=>{if(!ho){ho=true;window.mitTrack&&window.mitTrack('hila_open')}})}
 $('q').addEventListener('input',()=>{$('ph').style.display=$('q').value?'none':''});
 function showWorld(w,scroll){cur=w;document.querySelectorAll('.wt').forEach(b=>b.classList.toggle('on',b.dataset.w===w.c));if(!$('worlds').innerHTML)drawWorlds();$('wt').innerHTML=`<i style="background:${w.bg}"></i>${esc(w.n)}`;$('g').innerHTML=all.filter(s=>s.w===w).map(card).join('');if(scroll)$('sol').scrollIntoView({behavior:'smooth'})}
 showWorld(W[0]);
@@ -185,12 +186,12 @@ function answer(q){const t=q.trim();if(!t||busy)return;window.mitTrack&&window.m
  const d=add('<span class="dots"><i></i><i></i><i></i></span>','m');talk(4000);
  const ctl=new AbortController();const to=setTimeout(()=>ctl.abort(),20000);
  fetch(AIURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({_t:'ai',q:t,history:HIS.slice(-8),catalog:CAT}),signal:ctl.signal})
- .then(r=>r.json()).then(o=>{clearTimeout(to);if(!o||!o.ok||!o.reply)throw 0;busy=false;d.textContent=o.reply;talk(900+o.reply.length*40);say(o.reply);HIS.push({r:'u',t:t},{r:'m',t:o.reply});
+ .then(r=>r.json()).then(o=>{clearTimeout(to);if(!o||!o.ok||!o.reply)throw 0;busy=false;window.mitTrack&&window.mitTrack('hila_ok','',(o.ids||[]).length);d.textContent=o.reply;talk(900+o.reply.length*40);say(o.reply);HIS.push({r:'u',t:t},{r:'m',t:o.reply});
   const list=(o.ids||[]).map(id=>all.find(s=>s.id===id)).filter(Boolean);if(list.length)setTimeout(()=>mc(list),250);if(o.cta)setTimeout(ctaMsg,350);log.scrollTop=log.scrollHeight})
- .catch(()=>{clearTimeout(to);busy=false;d.remove();local(t)})}
+ .catch(()=>{clearTimeout(to);busy=false;d.remove();window.mitTrack&&window.mitTrack('hila_fail');local(t)})}
 $('f').addEventListener('submit',e=>{e.preventDefault();answer($('q').value)});
 (()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;const mb=$('mic');mb.hidden=false;let r=null,on=false;
- mb.addEventListener('click',()=>{if(on){r.stop();return}r=new SR();r.lang='he-IL';r.interimResults=true;r.onresult=e=>{let s='';for(const x of e.results)s+=x[0].transcript;$('q').value=s.trim()};
+ mb.addEventListener('click',()=>{if(on){r.stop();return}window.mitTrack&&window.mitTrack('hila_mic');r=new SR();r.lang='he-IL';r.interimResults=true;r.onresult=e=>{let s='';for(const x of e.results)s+=x[0].transcript;$('q').value=s.trim()};
   r.onstart=()=>{on=true;mb.classList.add('rec')};r.onend=()=>{on=false;mb.classList.remove('rec');const t=$('q').value.trim();if(t)answer(t)};r.onerror=()=>{};try{r.start()}catch(e){}})})();
 function form(){const p=all.filter(s=>picked.has(s.id));$('dlgIn').innerHTML=`<h2>חזרו אלי</h2><p>${p.length?'הפתרונות שסימנת:':'עוד לא סימנת פתרונות, וזה בסדר גמור.'}</p><div class="pk">${p.map(s=>`<span>${esc(s.t)}</span>`).join('')}</div>
  <form id="lf"><label>שם מלא<input id="ln" required></label><label>טלפון<input id="lp" type="tel" required></label><label>מייל ארגוני<input id="le" type="email"></label><div class="row"><button class="cta" style="height:46px">חזרו אלי <span>←</span></button><button type="button" class="xx" data-close>ביטול</button></div><p style="margin-top:10px">✓ בלי ספאם · בלי רשימות תפוצה</p></form>`;
@@ -204,7 +205,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,a.sh');if
  if(b.id==='nf'){window.scrollTo({top:0,behavior:'smooth'});$('q').focus();hila('ספרו לי מה חיפשתם, ואני אמצא 🙂')}
  if(b.id==='pin')pin();
  
- if(b.id==='snd'){speak=!speak;b.setAttribute('aria-pressed',speak);if(speak)say('היי, אני הילה!');else{sayN++;if(curA){curA.pause();curA=null}try{speechSynthesis.cancel()}catch(e){}}}
+ if(b.id==='snd'){speak=!speak;b.setAttribute('aria-pressed',speak);if(speak)window.mitTrack&&window.mitTrack('hila_voice');if(speak)say('היי, אני הילה!');else{sayN++;if(curA){curA.pause();curA=null}try{speechSynthesis.cancel()}catch(e){}}}
  if(b.hasAttribute('data-close'))$('dlg').close()});
 function trayVis(){const st=$('sol');$('tn').closest('.tray').classList.toggle('vis',(()=>{const r=st.getBoundingClientRect();return r.top<innerHeight*.6&&r.bottom>innerHeight*.3})())}addEventListener('scroll',trayVis,{passive:true});['hila-m1.jpg','hila-m2.jpg'].forEach(u=>{new Image().src=u});const MF=['hila-m1.jpg','hila-m2.jpg','hila-m1.jpg','hila.jpg','hila-m2.jpg','hila.jpg'];let mi=0;setInterval(()=>{document.querySelectorAll('.ph2').forEach(ph=>{const im=ph.querySelector('img');const on=ph.closest('.talk');const t=on?MF[mi%MF.length]:'hila.jpg';if(!im.src.endsWith(t))im.src=t});mi++},120);{const REPS=['hagit','pinzi','shirli','edna','mazi','talya','mituv'];let rp='';try{const u=new URLSearchParams(location.search).get('rep');if(u){localStorage.setItem('mit-rep',u);rp=u}else rp=localStorage.getItem('mit-rep')||''}catch(e){}
 const url='https://market.mituvit360.co.il/'+(rp?'?rep='+encodeURIComponent(rp):''),E=encodeURIComponent,txt='TechMatch – חיפשת? מצאת. כל הפתרונות הטכנולוגיים שהארגון שלך צריך, במקום אחד:';

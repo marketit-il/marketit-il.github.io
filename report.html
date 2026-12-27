@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Market.IT · דוח תנועה</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<title>TechMatch · דשבורד</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Noto+Sans+Hebrew:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root { --ink:#111318; --muted:#5C6270; --line:#E6E8EE; --bg:#F6F7FA; --card:#FFFFFF; --brand:#5B2EFF; --brand-soft:#EEE9FF; }
@@ -57,6 +57,15 @@
   .msg b { display:block; font-size:20px; margin-bottom:6px; }
   details.tbl { margin-top:12px; font-size:13px; }
   details.tbl summary { cursor:pointer; color:var(--brand); font-weight:700; }
+  .sec { font-size:20px; font-weight:800; margin:28px 0 12px; display:flex; align-items:center; gap:8px; }
+  .sec small { font-size:13px; color:var(--muted); font-weight:600; }
+  .tile.hl { background:#111318; color:#fff; border-color:#111318; } .tile.hl .l, .tile.hl .s { color:#C9CBD3; }
+  .tile.pk .n { color:#E0338A; }
+  .note { background:#FFF7E6; border:1px solid #F5D38A; border-radius:12px; padding:12px 14px; font-size:14px; margin:0 0 14px; }
+  .step .pc { font-size:12px; color:var(--muted); font-weight:600; display:block; }
+  .qlist { list-style:none; margin:0; padding:0; max-height:340px; overflow:auto; }
+  .qlist li { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .qlist li b { font-variant-numeric:tabular-nums; }
   .foot { margin-top:22px; font-size:12px; color:var(--muted); text-align:center; }
   @media (max-width:560px) { .step { grid-template-columns:110px 1fr 44px; } .tile .n { font-size:26px; } }
 </style>
@@ -65,8 +74,8 @@
 <div class="wrap">
   <header>
     <div>
-      <div class="logo">Market<img src="mituv-mark.svg" alt="">IT</div>
-      <h1>דוח תנועה · מי נכנס, מה עניין ומה הביא לידים</h1>
+      <div class="logo" style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;letter-spacing:-.02em">TechMatch</div>
+      <h1>דשבורד · מי נכנס, עם מי דיברה הילה ומה הביא לידים</h1>
     </div>
     <div class="ranges" role="group" aria-label="טווח ימים">
       <button data-d="1">היום</button>
@@ -108,15 +117,55 @@
   }
   function tile(n, l, s) { return '<div class="tile"><div class="n">' + n + '</div><div class="l">' + l + '</div>' + (s ? '<div class="s">' + s + '</div>' : '') + '</div>'; }
 
+  function sec(t, sm) { return '<div class="sec">' + t + (sm ? ' <small>' + sm + '</small>' : '') + '</div>'; }
+  function funnel(steps) {
+    var top = Math.max(steps[0][1] || 0, 1);
+    return '<div class="funnel">' + steps.map(function (s, i) {
+      var prev = i ? steps[i - 1][1] : 0;
+      return '<div class="step"><span>' + s[0] + (i ? '<span class="pc">' + pct(s[1], steps[0][1]) + ' מהנכנסים</span>' : '') + '</span><span class="track"><span class="fill" style="width:' + Math.min(100, s[1] / top * 100) + '%"></span></span><span class="v">' + fmt(s[1]) + '</span></div>';
+    }).join('') + '</div>';
+  }
   function render(d) {
-    var h = '<div class="tiles">' +
-      tile(fmt(d.visits), 'ביקורים', fmt(d.views) + ' צפיות בדפים') +
-      tile(fmt(d.people), 'אנשים שונים', 'לפי מכשיר') +
+    var H = d.hila, h = '';
+    if (!H) h += '<div class="note">כדי לראות את נתוני הילה והטופס צריך לעדכן את הסקריפט בגוגל לגרסה 8. בינתיים מוצגים הנתונים הכלליים.</div>';
+    H = H || { opened: 0, askedSessions: 0, questions: 0, ok: 0, fail: 0, voice: 0, mic: 0, top: [] };
+
+    h += '<div class="tiles">' +
+      tile(fmt(d.visits), 'ביקורים', fmt(d.people) + ' אנשים שונים') +
       tile(dur(d.avgTime), 'זמן שהייה ממוצע', 'לביקור') +
-      tile(fmt(d.likes), 'לחיצות "מעניין אותי"') +
-      tile(fmt(d.shareTotal), 'שיתופים') +
-      tile(fmt(d.leads), 'לידים', 'יחס המרה ' + pct(d.leads, d.visits)) +
+      '<div class="tile pk"><div class="n">' + fmt(H.askedSessions) + '</div><div class="l">דיברו עם הילה</div><div class="s">' + pct(H.askedSessions, d.visits) + ' מהביקורים</div></div>' +
+      tile(fmt(d.likes), 'לחיצות "מעניין אותי"', fmt(d.likeSessions || 0) + ' ביקורים') +
+      tile(fmt(d.requestViews), 'הגיעו לטופס', pct(d.requestViews, d.visits) + ' מהביקורים') +
+      '<div class="tile hl"><div class="n">' + fmt(d.leads) + '</div><div class="l">לידים</div><div class="s">יחס המרה ' + pct(d.leads, d.visits) + '</div></div>' +
+      '</div>';
+
+    h += sec('המסע של הגולש', 'כמה ביקורים הגיעו לכל שלב');
+    h += '<div class="grid">' + card('מכניסה ועד ליד', '', funnel([
+      ['נכנסו לאתר', d.visits],
+      ['לחצו על הילה', H.opened],
+      ['שאלו את הילה', H.askedSessions],
+      ['סימנו "מעניין אותי"', d.likeSessions || 0],
+      ['עברו לטופס', d.toRequestSessions || d.requestViews],
+      ['התחילו למלא', d.formStart || 0],
+      ['שלחו (ליד)', d.leadSessions || d.leads]
+    ]), true) + '</div>';
+
+    h += sec('✦ הילה');
+    h += '<div class="tiles">' +
+      tile(fmt(H.opened), 'לחצו על השורה של הילה', 'ביקורים') +
+      tile(fmt(H.questions), 'שאלות שנשאלו', H.askedSessions ? 'בממוצע ' + (H.questions / H.askedSessions).toFixed(1) + ' לשיחה' : '') +
+      tile(fmt(H.ok), 'הילה ענתה', H.fail ? fmt(H.fail) + ' פעמים ענתה תשובה בסיסית' : 'בלי תקלות') +
+      tile(fmt(H.mic), 'שאלו בקול', 'דרך המיקרופון') +
+      tile(fmt(H.voice), 'הפעילו את הקול של הילה') +
       '</div><div class="grid">';
+    h += card('מה שאלו את הילה', 'השאלות האחרונות, מהנפוצה ביותר', (H.top && H.top.length) ? '<ul class="qlist">' + H.top.map(function (x) { return '<li><span>' + esc(x.k) + '</span><b>' + fmt(x.n) + '</b></li>'; }).join('') + '</ul>' : '<div class="empty">עוד אין שאלות</div>');
+    h += card('מאיפה עברו לטופס', '', bars(d.toRequestBy));
+    h += '</div>';
+
+    h += sec('נציגות', 'לפי הקישור האישי');
+    var reps = d.reps || [];
+    h += '<div class="grid">' + card('ביצועים לפי נציגה', '', reps.length ? '<table><tr><th>נציגה</th><th class="num">ביקורים</th><th class="num">אנשים</th><th class="num">שאלו את הילה</th><th class="num">מעניין אותי</th><th class="num">לידים</th></tr>' +
+      reps.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td class="num">' + fmt(r.visits) + '</td><td class="num">' + fmt(r.people) + '</td><td class="num">' + fmt(r.hila || 0) + '</td><td class="num">' + fmt(r.likes) + '</td><td class="num">' + fmt(r.leads) + '</td></tr>'; }).join('') + '</table>' : '<div class="empty">עוד אין נתונים</div>', true) + '</div>';
 
     var daily = d.daily || [], max = Math.max.apply(null, daily.map(function (x) { return x.visits; }).concat([1]));
     var chart = '<div class="chart" id="chart">' + daily.map(function (x, i) {
@@ -125,28 +174,16 @@
       (daily.length ? '<div class="xaxis"><span>' + daily[0].day.slice(5).split('-').reverse().join('/') + '</span><span>' + daily[daily.length - 1].day.slice(5).split('-').reverse().join('/') + '</span></div>' : '') +
       '<details class="tbl"><summary>הצגה כטבלה</summary><table><tr><th>יום</th><th class="num">ביקורים</th></tr>' +
       daily.slice().reverse().map(function (x) { return '<tr><td>' + x.day.split('-').reverse().join('/') + '</td><td class="num">' + fmt(x.visits) + '</td></tr>'; }).join('') + '</table></details>';
-    h += card('ביקורים לפי יום', 'מעבר עם העכבר על עמודה מציג את המספר', chart, true);
-
-    var reps = d.reps || [];
-    var repT = reps.length ? '<table><tr><th>נציגה</th><th class="num">ביקורים</th><th class="num">אנשים</th><th class="num">מעניין אותי</th><th class="num">לידים</th></tr>' +
-      reps.map(function (r) { return '<tr><td>' + esc(r.name) + '</td><td class="num">' + fmt(r.visits) + '</td><td class="num">' + fmt(r.people) + '</td><td class="num">' + fmt(r.likes) + '</td><td class="num">' + fmt(r.leads) + '</td></tr>'; }).join('') + '</table>'
-      : '<div class="empty">עוד אין נתונים</div>';
-    h += card('לפי נציגה', 'לפי הקישור האישי שממנו נכנסו', repT);
-
-    var steps = [['נכנסו לאתר', d.visits], ['לחצו "מעניין אותי"', d.likes], ['עברו לדף הבקשה', d.requestViews], ['שלחו פנייה (ליד)', d.leads]];
-    var fmax = Math.max(d.visits || 0, 1);
-    h += card('המשפך', 'מכניסה ועד ליד', '<div class="funnel">' + steps.map(function (s) {
-      return '<div class="step"><span>' + s[0] + '</span><span class="track"><span class="fill" style="width:' + Math.min(100, s[1] / fmax * 100) + '%"></span></span><span class="v">' + fmt(s[1]) + '</span></div>';
-    }).join('') + '</div><p class="sub" style="margin:12px 0 0">פתחו את חלון "לא מצאת": ' + fmt(d.askOpen) + '</p>');
-
+    h += sec('תנועה ותוכן');
+    h += '<div class="grid">' + card('ביקורים לפי יום', 'מעבר עם העכבר על עמודה מציג את המספר', chart, true);
     h += card('הפתרונות שהכי עניינו', 'לחיצות "מעניין אותי"', bars(d.liked));
     h += card('עולמות שנלחצו', '', bars(d.worlds));
-    h += card('מה חיפשו', '', bars(d.searches));
-    h += card('חיפושים בלי תוצאות', 'רעיונות לפתרונות שכדאי להוסיף', bars(d.emptySearches, 'אין – כל החיפושים מצאו משהו'));
-    h += card('איך שיתפו', '', bars(d.shares));
     h += card('"מידע נוסף" נפתח על', '', bars(d.more));
+    h += card('חיפושים בלי תוצאות', 'רעיונות לפתרונות שכדאי להוסיף', bars(d.emptySearches, 'אין, כל החיפושים מצאו משהו'));
     h += card('מכשירים', '', bars((d.devices || []).map(function (x) { return { k: DEV[x.k] || x.k, n: x.n }; })));
-    h += card('הגיעו מ…', 'האתר שממנו לחצו על הקישור (וואטסאפ ומייל לרוב לא מופיעים)', bars(d.refs, 'רוב הכניסות ישירות מקישור'));
+    h += card('הגיעו מ…', 'וואטסאפ ומייל לרוב לא מופיעים', bars(d.refs, 'רוב הכניסות ישירות מקישור'));
+    h += card('שיתופים', fmt(d.shareTotal) + ' בסך הכל', bars(d.shares));
+    h += card('הוסיפו לטלפון', 'לחיצות על "הצמדה למסך הבית"', '<div class="tile" style="border:0;padding:0"><div class="n">' + fmt(d.pin || 0) + '</div></div>');
     h += '</div>';
     app.innerHTML = h;
 
