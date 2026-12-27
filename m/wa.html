@@ -1,0 +1,39 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>הודעת וואטסאפ · TechMatch</title><link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>*{box-sizing:border-box}body{margin:0;background:#EEF0F4;font-family:Arial,'Noto Sans Hebrew',sans-serif;color:#111318}
+.w{max-width:620px;margin:0 auto;padding:24px 16px 60px}h1{font-size:26px;margin:0 0 6px}p.s{margin:0 0 18px;color:#3A3D46;font-size:15.5px}
+.card{background:#fff;border-radius:20px;padding:18px;margin-bottom:16px}.lbl{font-weight:800;font-size:15px;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.chips button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #D9DCE3;background:#fff;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit}
+.chips button.on{background:#111318;border-color:#111318;color:#fff}
+input{width:100%;min-height:48px;border:2px solid #D9DCE3;border-radius:12px;padding:0 14px;font-size:16px;font-family:inherit;margin-bottom:16px}
+.bub{background:#E7FFDB;border-radius:14px 14px 4px 14px;padding:8px;box-shadow:0 1px 2px rgba(0,0,0,.12)}.bub img{display:block;width:100%;border-radius:10px}
+.bub pre{white-space:pre-wrap;font-family:inherit;font-size:15.5px;line-height:1.5;margin:8px 4px 2px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;width:100%;border:none;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;margin-top:10px;font-family:inherit;text-decoration:none}
+.g{background:#25D366;color:#fff}.k{background:#111318;color:#fff}.l{background:#F1EEFF;color:#5B2EFF}
+.ok{display:none;margin-top:8px;font-weight:800;color:#5B2EFF;text-align:center}.n{font-size:13.5px;color:#5A5E6A;margin-top:10px;line-height:1.6}
+</style></head><body><div class="w">
+<h1>הודעת וואטסאפ אחרי שיחה</h1><p class="s">בוחרות את השם שלך, כותבות את שם הלקוח, ושולחות.</p>
+<div class="card"><div class="lbl">מי את?</div><div class="chips" id="who"></div>
+<div class="lbl">שם הלקוח</div><input id="cl" placeholder="למשל: יוסי" autocomplete="off">
+<div class="lbl">כך זה ייראה:</div><div class="bub"><img src="wa-strip.png" alt=""><pre id="msg"></pre></div>
+<button class="btn g" id="share" type="button">שליחה בוואטסאפ עם התמונה</button>
+<button class="btn k" id="copy" type="button">העתקת ההודעה</button>
+<a class="btn l" href="wa-strip.png" download="TechMatch.png">הורדת התמונה</a>
+<div class="ok" id="ok"></div>
+<p class="n">בטלפון: "שליחה בוואטסאפ עם התמונה" פותח את השיתוף. בוחרים וואטסאפ ואת הלקוח, והתמונה וההודעה יוצאות יחד.<br>במחשב: מעתיקים את ההודעה, ובוואטסאפ מצרפים את התמונה (📎) ומדביקים את ההודעה בשדה הכיתוב.</p></div>
+</div>
+<script>
+var P={hagit:'חגית',pinzi:'פינצ׳י',shirli:'שירלי',edna:'עדנה',mazi:'מזי',talya:'טליה'};
+var who='hagit';try{who=localStorage.getItem('wa-who')||'hagit'}catch(e){}if(!P[who])who='hagit';
+var W=document.getElementById('who');Object.keys(P).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=P[k];b.dataset.v=k;W.appendChild(b)});
+function text(){var c=document.getElementById('cl').value.trim();return 'היי'+(c?' '+c:'')+', זאת '+P[who]+' ממיטוב מכירות 👋\nשוחחנו הרגע, תודה!\n\nמצרפת לך קישור ל-TechMatch שלנו:\n🔍 מחפשים את הפתרון שמעניין אותך\n✅ משאירים פרטים\n📩 אני חוזרת אליך עם כל המידע\n\nhttps://market.mituvit360.co.il/?rep='+who}
+function render(){document.getElementById('msg').textContent=text();[].forEach.call(W.children,function(b){b.classList.toggle('on',b.dataset.v===who)});document.getElementById('ok').style.display='none'}
+W.onclick=function(e){if(e.target.dataset.v){who=e.target.dataset.v;try{localStorage.setItem('wa-who',who)}catch(x){}render()}};document.getElementById('cl').oninput=render;
+function say(t){var o=document.getElementById('ok');o.textContent=t;o.style.display='block'}
+document.getElementById('copy').onclick=function(){var t=text();if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){say('הועתק ✓')});return}var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();say('הועתק ✓')};
+document.getElementById('share').onclick=function(){var t=text();
+ fetch('wa-strip.png').then(function(r){return r.blob()}).then(function(b){var f=new File([b],'TechMatch.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){return navigator.share({files:[f],text:t})}
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');say('נפתח וואטסאפ עם ההודעה. את התמונה מצרפים ידנית (📎)')}).catch(function(){})};
+render();
+</script></body></html>
