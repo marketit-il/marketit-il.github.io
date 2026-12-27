@@ -1,0 +1,12 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>מיילר TechMatch – להעתקה</title>
+<style>body{margin:0;padding:20px;background:#fff;font-family:Arial,sans-serif}.w{max-width:600px;margin:0 auto 16px}.ch{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}.ch button{border:2px solid #D9DBE2;background:#fff;border-radius:999px;padding:9px 16px;font-size:16px;font-weight:800;cursor:pointer}.ch button[aria-pressed=true]{background:#111318;color:#fff;border-color:#111318}#cp{width:100%;min-height:54px;border:0;border-radius:14px;background:#111318;color:#fff;font-size:18px;font-weight:800;cursor:pointer}#ok{display:none;margin-top:8px;font-weight:800;color:#5B2EFF}</style></head>
+<body><div class="w"><b>מי שולחת?</b><div class="ch" id="ch"></div><button id="cp">העתקת המיילר</button><div id="ok">הועתק ✓ עכשיו פותחים מייל חדש ומדביקים (Ctrl+V)</div></div>
+<div id="mail"></div>
+<script>
+var P={hagit:'חגית',pinzi:'פינצ׳י',shirli:'שירלי',edna:'עדנה',mazi:'מזי',talya:'טליה'},who=localStorage.getItem('wa-who')||'talya';
+function draw(){document.getElementById('ch').innerHTML=Object.keys(P).map(function(k){return '<button data-k="'+k+'" aria-pressed="'+(k===who)+'">'+P[k]+'</button>'}).join('');
+document.getElementById('mail').innerHTML='<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" align="center" style="width:600px;max-width:100%;border-collapse:collapse"><tr><td style="padding:0;line-height:0;font-size:0"><a href="https://market.mituvit360.co.il/?rep='+who+'" target="_blank"><img src="https://market.mituvit360.co.il/m/techmatch-mailer.gif" width="600" alt="TechMatch מבית מיטוב מכירות בע״מ – שאלו את הילה ומצאו את הפתרון שצריך" style="display:block;width:600px;max-width:100%;height:auto;border:0"></a></td></tr></table>';document.getElementById('ok').style.display='none'}
+document.getElementById('ch').onclick=function(e){var k=e.target.dataset.k;if(k){who=k;try{localStorage.setItem('wa-who',k)}catch(x){}draw()}};
+document.getElementById('cp').onclick=function(){var m=document.getElementById('mail');var r=document.createRange();r.selectNode(m);var sl=getSelection();sl.removeAllRanges();sl.addRange(r);try{document.execCommand('copy')}catch(e){}sl.removeAllRanges();document.getElementById('ok').style.display='block'};
+draw();
+</script></body></html>
