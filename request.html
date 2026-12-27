@@ -74,7 +74,7 @@ button,input{font-family:inherit}
 <span>בהשארת פרטיי אני מאשר/ת למיטוב מכירות ליצור עמי קשר לצורך בירור צרכיי והצגת פתרונות טכנולוגיים רלוונטיים. ידוע לי כי פרטיי לא יועברו לספק חיצוני ללא קבלת אישורי מראש. קראתי את <a href="privacy.html" target="_blank" style="color: #5B2EFF; font-weight: 700">מדיניות הפרטיות</a>.</span>
 </label>
 <sc-if value="{{hasErr}}" hint-placeholder-val="{{ false }}"><span role="alert" style="font-size: 14px; font-weight: 700; color: #C62828">{{err}}</span></sc-if>
-<button type="button" onClick="{{send}}" style="min-height: 58px; border-radius: 16px; border: none; background: #5B2EFF; color: #FFFFFF; font-size: 18px; font-weight: 900; cursor: pointer">{{sendLabel}}</button>
+<div style="display:flex;gap:10px;align-items:flex-start;background:#F1EEFF;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:14.5px;line-height:1.55;color:#111318"><span style="font-size:18px;line-height:1.2">🕐</span><div><b style="display:block;font-weight:800">מה קורה אחרי?</b>נחזור אליך תוך יום עסקים עם הפרטים על הפתרון שבחרת.<br>הפרטים שלך לא עוברים לאף ספק בלי האישור שלך.</div></div><button type="button" onClick="{{send}}" style="min-height: 58px; border-radius: 16px; border: none; background: #5B2EFF; color: #FFFFFF; font-size: 18px; font-weight: 900; cursor: pointer">{{sendLabel}}</button>
 </section>
 </sc-if>
 
@@ -161,7 +161,7 @@ class Component extends DCLogic {
       countLine: nText,
       notSent: !st.sent, sent: !!st.sent,
       hasErr: !!st.err, err: st.err || '',
-      sendLabel: st.busy ? 'שולחים...' : 'תחזרו אלי',
+      sendLabel: st.busy ? 'שולחים...' : 'קבלת פרטים על הפתרונות שבחרתי',
       send: () => {
         if (st.busy) return;
         if (!n) { this.setState({ err: 'עוד לא בחרת פתרונות. חזרו לעולמות ולחצו "ספרו לי עוד".' }); return; }
