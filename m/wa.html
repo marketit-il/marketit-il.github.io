@@ -26,7 +26,7 @@ input{width:100%;min-height:48px;border:2px solid #D9DCE3;border-radius:12px;pad
 var P={hagit:'חגית',pinzi:'פינצ׳י',shirli:'שירלי',edna:'עדנה',mazi:'מזי',talya:'טליה'};
 var who='hagit';try{who=localStorage.getItem('wa-who')||'hagit'}catch(e){}if(!P[who])who='hagit';
 var W=document.getElementById('who');Object.keys(P).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=P[k];b.dataset.v=k;W.appendChild(b)});
-function text(){var c=document.getElementById('cl').value.trim();return 'היי'+(c?' '+c:'')+', זאת '+P[who]+' ממיטוב מכירות 👋\nשוחחנו הרגע, תודה!\n\nמצרפת לך קישור ל-TechMatch שלנו:\n🔍 מחפשים את הפתרון שמעניין אותך\n✅ משאירים פרטים\n📩 אני חוזרת אליך עם כל המידע\n\nhttps://market.mituvit360.co.il/?rep='+who}
+function text(){var c=document.getElementById('cl').value.trim();return 'היי'+(c?' '+c:'')+', זאת '+P[who]+' 👋\nשוחחנו הרגע,\nמצרפת לך קישור ל-TechMatch - כל הפתרונות הטכנולוגיים שצריך, במקום אחד\n\n🔍 מחפשים את הפתרון שמעניין אותך\n\n✅ משאירים פרטים\n\n📩 אני חוזרת אליך עם כל המידע\n\n👈 לכניסה לאתר:\nhttps://market.mituvit360.co.il/?rep='+who}
 function render(){document.getElementById('msg').textContent=text();[].forEach.call(W.children,function(b){b.classList.toggle('on',b.dataset.v===who)});document.getElementById('ok').style.display='none'}
 W.onclick=function(e){if(e.target.dataset.v){who=e.target.dataset.v;try{localStorage.setItem('wa-who',who)}catch(x){}render()}};document.getElementById('cl').oninput=render;
 function say(t){var o=document.getElementById('ok');o.textContent=t;o.style.display='block'}
