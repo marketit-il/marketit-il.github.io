@@ -180,7 +180,7 @@ function local(t){
  if(/תודה|מעולה|אחלה|סבבה/.test(t))return hila(picked.size?'בכיף! רוצה שמומחה יחזור אליך עם כל מה שסימנת?':'בשמחה! יש עוד משהו שמעסיק אותך?',picked.size?ctaMsg:null);
  const r=find(t);if(!r.length)return hila('שאלה טובה. אין לי עדיין פתרון מוכן בדיוק לזה, אבל המומחים שלנו ימצאו. רוצה שיחזרו אליך?',ctaMsg);
  hila((open[r[0].w.c]||'מצאתי משהו בשבילך.')+' הנה מה שמתאים:',()=>setTimeout(()=>mc(r),200))}
-const AIURL='https://script.google.com/macros/s/AKfycbzWZYoR2gXtcpppYj-3VnpDTIFN873zyI8suohfxuHgTc67zhQ8XYsqgbKH041iaYwZ/exec';
+const AIURL='https://script.google.com/macros/s/AKfycbyeRzqbCjf-sbdW-PVnli7qhNjg86jbzdpjF4xR5JONczGbkOnWTHJXaTdhK57J3d6t/exec';
 const CAT=all.map(s=>s.id+'|'+s.t+'|'+s.w.n).join('\n');const HIS=[];let busy=false;
 function answer(q){const t=q.trim();if(!t||busy)return;window.mitTrack&&window.mitTrack('hila',t);add(esc(t),'u');$('q').value='';$('ph').style.display='';busy=true;
  const d=add('<span class="dots"><i></i><i></i><i></i></span>','m');talk(4000);

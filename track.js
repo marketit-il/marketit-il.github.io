@@ -1,7 +1,7 @@
 /* Market.IT – מדידת תנועה אנונימית: בלי עוגיות, בלי פרטים אישיים. */
 (function () {
   'use strict';
-  var URL_ = window.MIT_TRACK_URL || 'https://script.google.com/macros/s/AKfycbzWZYoR2gXtcpppYj-3VnpDTIFN873zyI8suohfxuHgTc67zhQ8XYsqgbKH041iaYwZ/exec';
+  var URL_ = window.MIT_TRACK_URL || 'https://script.google.com/macros/s/AKfycbyeRzqbCjf-sbdW-PVnli7qhNjg86jbzdpjF4xR5JONczGbkOnWTHJXaTdhK57J3d6t/exec';
   var qs = new URLSearchParams(location.search);
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
   if (qs.get('me') === '1') ls('mit-internal', '1');           // צוות: פותחים פעם אחת עם ?me=1 ולא נספרים
