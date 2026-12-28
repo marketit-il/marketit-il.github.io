@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>הדמיה · דשבורד קמפיינים</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Noto+Sans+Hebrew:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111318;--mu:#5C6270;--line:#E6E8EE;--bg:#F6F7FA;--br:#5B2EFF;--pk:#E0338A;--gr:#14A06B}
+*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans Hebrew',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+.demo{background:#FFD84D;text-align:center;font-weight:800;font-size:14px;padding:8px}
+.w{max-width:1100px;margin:0 auto;padding:22px 18px 60px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
+.lg{font-family:'Bricolage Grotesque';font-weight:800;font-size:26px;direction:ltr}h1{font-size:17px;color:var(--mu);margin:2px 0 0;font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:800;font-size:14px;cursor:pointer;color:var(--mu)}
+.chips button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.t{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.t .n{font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}.t .l{font-size:14px;color:var(--mu);font-weight:600}.t .s{font-size:12px;color:var(--mu)}
+.t.dk{background:var(--ink);color:#fff;border-color:var(--ink)}.t.dk .l,.t.dk .s{color:#C9CBD3}.t.pk .n{color:var(--pk)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}.card h2{font-size:16px;margin:0 0 4px}.sub{font-size:13px;color:var(--mu);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}.grid .card{margin:0}
+.st{display:grid;grid-template-columns:170px 1fr 64px;gap:10px;align-items:center;font-size:14px;margin-bottom:10px}
+.st .tr{height:22px;background:var(--bg);border-radius:4px;overflow:hidden}.st .f{display:block;height:100%;border-radius:4px;background:var(--br)}
+.st .f.wa{background:#25D366}.st .v{text-align:left;font-weight:800;font-variant-numeric:tabular-nums}.st small{display:block;color:var(--mu);font-size:12px}
+.src{display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-inline-start:6px;vertical-align:middle}.src.a{background:#E7F9EE;color:#0E7A4D}.src.b{background:#EEE9FF;color:var(--br)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:right;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mu);font-size:13px;font-weight:600}td.n{text-align:left;font-weight:800;font-variant-numeric:tabular-nums}
+.ok{color:var(--gr);font-weight:800}.no{color:#B0B4BE}
+.q{list-style:none;margin:0;padding:0}.q li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.leg{font-size:12px;color:var(--mu);margin-top:6px}
+@media(max-width:560px){.st{grid-template-columns:120px 1fr 48px}}
+</style></head><body>
+<div class="demo">הדמיה בלבד · נתונים לדוגמה · לא מחובר לשום מערכת</div>
+<div class="w">
+<header><div><div class="lg">TechMatch</div><h1>קמפיינים בוואטסאפ · מהשליחה ועד הליד</h1></div><div class="chips" id="ch"></div></header>
+<div id="app"></div>
+<div class="card"><h2>השוואה בין קמפיינים</h2><p class="sub">איזה קמפיין הביא הכי הרבה</p><div id="cmp"></div></div>
+<p class="leg">🟢 = נתון מאינפורו (גיליון הקמפיין) · 🟣 = נתון מהאתר. הכניסות לאתר אנונימיות. שם מופיע רק אצל מי שענה בוואטסאפ או השאיר פרטים, לפי מספר הטלפון.</p>
+</div>
+<script>
+const C=[
+ {n:'מנמ"רים · דצמבר',sent:1000,ok:962,rep:118,vis:184,time:104,hila:41,hq:73,like:37,form:16,lead:9,
+  qs:[['איך שולטים בשימוש של עובדים ב-ChatGPT',6],['מחפשים גיבוי לענן',4],['פתרון למבדקי חדירה',4],['ניהול הרשאות לספקים',3]],
+  liked:[['מבדקי חדירה',14],['שליטה בכלי AI',11],['גיבוי ענן',8]],
+  ppl:[['יוסי כהן','חברת לוגיסטיקה','מעניין, תשלחו פרטים','מבדקי חדירה',1],['דנה לוי','רשת קמעונאות','לחץ על "מעוניין"','שליטה בכלי AI',1],['אבי מזרחי','מפעל תעשייתי','לא כרגע, אולי ברבעון הבא','',0],['רונית שגיא','משרד עו"ד','לחץ על "מעוניין"','גיבוי ענן',1],['משה אברהם','חברת ביטוח','אפשר לדבר מחר?','',0]]},
+ {n:'סייבר · נובמבר',sent:640,ok:611,rep:52,vis:73,time:81,hila:12,hq:19,like:15,form:6,lead:3,
+  qs:[['פתרון לאבטחת מייל',3],['SOC מנוהל',2]],liked:[['SOC מנוהל',6],['אבטחת מייל',5]],
+  ppl:[['גיל רוזן','בית חולים','תחזרו אליי','SOC מנוהל',1],['שירה בן דוד','עירייה','לחצה על "מעוניין"','',0]]}];
+let cur=0;const f=n=>Number(n).toLocaleString('he-IL'),p=(a,b)=>{if(!b)return '—';const v=a/b*100;return (v<10?v.toFixed(1).replace(/\.0$/,''):Math.round(v))+'%'},d=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' דק׳';
+const A='<span class="src a">אינפורו</span>',B='<span class="src b">אתר</span>';
+function draw(){const c=C[cur];
+document.getElementById('ch').innerHTML=C.map((x,i)=>`<button data-i="${i}" aria-pressed="${i===cur}">${x.n}</button>`).join('');
+const steps=[['נשלחו',c.sent,'wa'],['נשלחו בהצלחה',c.ok,'wa'],['ענו בוואטסאפ',c.rep,'wa'],['נכנסו לאתר',c.vis,''],['דיברו עם הילה',c.hila,''],['סימנו "מעניין אותי"',c.like,''],['התחילו טופס',c.form,''],['השאירו פרטים',c.lead,'']];
+let h=`<div class="tiles"><div class="t"><div class="n">${f(c.ok)}</div><div class="l">קיבלו את ההודעה</div><div class="s">מתוך ${f(c.sent)}</div></div>
+<div class="t"><div class="n">${f(c.rep)}</div><div class="l">ענו בוואטסאפ</div><div class="s">${p(c.rep,c.ok)} מהמקבלים</div></div>
+<div class="t"><div class="n">${f(c.vis)}</div><div class="l">נכנסו לאתר</div><div class="s">${p(c.vis,c.ok)} מהמקבלים</div></div>
+<div class="t"><div class="n">${d(c.time)}</div><div class="l">זמן באתר בממוצע</div></div>
+<div class="t pk"><div class="n">${f(c.hila)}</div><div class="l">דיברו עם הילה</div><div class="s">${f(c.hq)} שאלות</div></div>
+<div class="t dk"><div class="n">${f(c.lead)}</div><div class="l">לידים</div><div class="s">${p(c.lead,c.ok)} מהמקבלים</div></div></div>`;
+h+=`<div class="card"><h2>המסע של הקמפיין</h2><p class="sub">ירוק = מאינפורו · סגול = מהאתר</p>`+steps.map((s,i)=>`<div class="st"><span>${s[0]}${i?`<small>${p(s[1],c.ok)} מהמקבלים</small>`:''}</span><span class="tr"><span class="f ${s[2]}" style="width:${s[1]/c.sent*100}%"></span></span><span class="v">${f(s[1])}</span></div>`).join('')+`</div>`;
+h+=`<div class="card"><h2>מי ענה ומי השאיר פרטים</h2><p class="sub">מחובר לפי מספר הטלפון שבגיליון הקמפיין</p><table><tr><th>שם</th><th>ארגון</th><th>תשובה בוואטסאפ ${A}</th><th>השאיר פרטים באתר ${B}</th><th>מה עניין אותו ${B}</th></tr>`+
+c.ppl.map(x=>`<tr><td><b>${x[0]}</b></td><td>${x[1]}</td><td>${x[2]}</td><td>${x[4]?'<span class="ok">✓ כן</span>':'<span class="no">—</span>'}</td><td>${x[3]||'<span class="no">—</span>'}</td></tr>`).join('')+`</table></div>`;
+h+=`<div class="grid"><div class="card"><h2>מה שאלו את הילה ${B}</h2><p class="sub">מי שנכנס מהקמפיין הזה</p><ul class="q">${c.qs.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul></div>
+<div class="card"><h2>הפתרונות שהכי עניינו ${B}</h2><p class="sub">לחיצות "מעניין אותי"</p><ul class="q">${c.liked.map(x=>`<li><span>${x[0]}</span><b>${x[1]}</b></li>`).join('')}</ul></div></div><div style="height:16px"></div>`;
+document.getElementById('app').innerHTML=h;
+document.getElementById('cmp').innerHTML=`<table><tr><th>קמפיין</th><th class="n" style="text-align:left">קיבלו</th><th style="text-align:left">ענו</th><th style="text-align:left">נכנסו לאתר</th><th style="text-align:left">דיברו עם הילה</th><th style="text-align:left">לידים</th></tr>`+C.map(x=>`<tr><td><b>${x.n}</b></td><td class="n">${f(x.ok)}</td><td class="n">${f(x.rep)} · ${p(x.rep,x.ok)}</td><td class="n">${f(x.vis)} · ${p(x.vis,x.ok)}</td><td class="n">${f(x.hila)}</td><td class="n">${f(x.lead)} · ${p(x.lead,x.ok)}</td></tr>`).join('')+`</table>`;}
+document.getElementById('ch').onclick=e=>{if(e.target.dataset.i){cur=+e.target.dataset.i;draw()}};draw();
+</script></body></html>
