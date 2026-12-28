@@ -66,6 +66,9 @@
   .qlist { list-style:none; margin:0; padding:0; max-height:340px; overflow:auto; }
   .qlist li { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px; }
   .qlist li b { font-variant-numeric:tabular-nums; }
+  .chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; } .chips button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 13px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; color:var(--muted); } .chips button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .tag { display:inline-block; font-size:12px; font-weight:800; border-radius:999px; padding:2px 9px; white-space:nowrap; } .tag.c { background:#DCF3E2; color:#137A43; } .tag.new { background:var(--brand-soft); color:var(--brand); }
+  .ok { color:#1FAA59; font-weight:800; } .no { color:#B0B4BE; } .card .scroll { overflow-x:auto; } .step .fill.wa { background:#25D366; }
   .foot { margin-top:22px; font-size:12px; color:var(--muted); text-align:center; }
   @media (max-width:560px) { .step { grid-template-columns:110px 1fr 44px; } .tile .n { font-size:26px; } }
 </style>
@@ -125,6 +128,33 @@
       return '<div class="step"><span>' + s[0] + (i ? '<span class="pc">' + pct(s[1], steps[0][1]) + ' מהנכנסים</span>' : '') + '</span><span class="track"><span class="fill" style="width:' + Math.min(100, s[1] / top * 100) + '%"></span></span><span class="v">' + fmt(s[1]) + '</span></div>';
     }).join('') + '</div>';
   }
+  var MAIL = null, camp = 0;
+  function campHtml() {
+    var C = MAIL.campaigns || [];
+    if (!C.length) return '<div class="card wide"><div class="empty">עוד אין נתונים בלשונית "דיוור". מדביקים שם: קמפיין | שם | ארגון | טלפון | תשובה.</div></div>';
+    if (camp >= C.length) camp = 0;
+    var c = C[camp], h = '<div class="chips">' + C.map(function (x, i) { return '<button data-c="' + i + '" class="' + (i === camp ? 'on' : '') + '">' + esc(x.name) + '</button>'; }).join('') + '</div>';
+    h += '<div class="tiles">' + tile(fmt(c.sent), 'נשלחו') + tile(fmt(c.replied), 'ענו בוואטסאפ', pct(c.replied, c.sent)) +
+      '<div class="tile hl"><div class="n">' + fmt(c.leads) + '</div><div class="l">השאירו פרטים באתר</div><div class="s">' + pct(c.leads, c.sent) + '</div></div></div>';
+    h += '<div class="grid">' + card('מהשליחה ועד הליד', 'ירוק = מהרשימה שהדבקת · סגול = מהאתר', '<div class="funnel">' +
+      [['נשלחו', c.sent, 1], ['ענו בוואטסאפ', c.replied, 1], ['השאירו פרטים באתר', c.leads, 0]].map(function (s, i) {
+        return '<div class="step"><span>' + s[0] + (i ? '<span class="pc">' + pct(s[1], c.sent) + '</span>' : '') + '</span><span class="track"><span class="fill' + (s[2] ? ' wa' : '') + '" style="width:' + (c.sent ? s[1] / c.sent * 100 : 0) + '%"></span></span><span class="v">' + fmt(s[1]) + '</span></div>';
+      }).join('') + '</div>', true);
+    h += card('מי ענה ומי השאיר פרטים', 'ההתאמה לאתר נעשית לפי מספר הטלפון', c.people.length ? '<div class="scroll"><table><tr><th>שם</th><th>ארגון</th><th>טלפון</th><th>תשובה בוואטסאפ</th><th>השאיר פרטים</th><th>מה עניין אותו</th></tr>' +
+      c.people.map(function (x) { return '<tr><td><b>' + esc(x.name) + '</b></td><td>' + esc(x.org) + '</td><td>' + esc(x.phone) + '</td><td>' + (x.reply ? esc(x.reply) : '<span class="no">—</span>') + '</td><td>' + (x.lead ? '<span class="ok">✓ ' + esc(x.when) + '</span>' : '<span class="no">—</span>') + '</td><td>' + (x.sol ? esc(x.sol) : '<span class="no">—</span>') + '</td></tr>'; }).join('') + '</table></div>' : '<div class="empty">עוד אף אחד לא ענה או השאיר פרטים</div>', true);
+    if (C.length > 1) h += card('השוואה בין קמפיינים', '', '<div class="scroll"><table><tr><th>קמפיין</th><th class="num">נשלחו</th><th class="num">ענו</th><th class="num">השאירו פרטים</th></tr>' +
+      C.map(function (x) { return '<tr><td><b>' + esc(x.name) + '</b></td><td class="num">' + fmt(x.sent) + '</td><td class="num">' + fmt(x.replied) + ' · ' + pct(x.replied, x.sent) + '</td><td class="num">' + fmt(x.leads) + ' · ' + pct(x.leads, x.sent) + '</td></tr>'; }).join('') + '</table></div>', true);
+    return h + '</div>';
+  }
+  function mailSec(m) {
+    if (!m) return '';
+    MAIL = m; var L = m.leads || [];
+    var h = sec('📣 קמפיינים', 'מהלשונית "דיוור" בגיליון') + '<div id="camp">' + campHtml() + '</div>';
+    h += sec('📝 לידים מהאתר', 'מהחדש לישן') + '<div class="grid">' + card('כל מי שהשאיר פרטים', 'אם הטלפון נמצא בלשונית "דיוור", מופיע שם הקמפיין', L.length ? '<div class="scroll"><table><tr><th>תאריך ושעה</th><th>שם</th><th>ארגון</th><th>טלפון</th><th>מייל</th><th>מה עניין אותו</th><th>נציגה</th><th>קמפיין</th></tr>' +
+      L.map(function (x) { return '<tr><td>' + esc(x.when) + '</td><td><b>' + esc(x.name) + '</b></td><td>' + esc(x.org) + '</td><td>' + esc(x.phone) + '</td><td>' + esc(x.mail) + '</td><td>' + esc(x.sol) + '</td><td>' + esc(x.rep) + '</td><td>' + (x.camp ? '<span class="tag c">' + esc(x.camp) + '</span>' : '<span class="tag new">ליד חדש</span>') + '</td></tr>'; }).join('') + '</table></div>' : '<div class="empty">עוד אין לידים</div>', true) + '</div>';
+    return h;
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (b && MAIL) { camp = +b.dataset.c; document.getElementById('camp').innerHTML = campHtml(); } });
   function render(d) {
     var H = d.hila, h = '';
     if (!H) h += '<div class="note">כדי לראות את נתוני הילה והטופס צריך לעדכן את הסקריפט בגוגל לגרסה 8. בינתיים מוצגים הנתונים הכלליים.</div>';
@@ -139,6 +169,7 @@
       '<div class="tile hl"><div class="n">' + fmt(d.leads) + '</div><div class="l">לידים</div><div class="s">יחס המרה ' + pct(d.leads, d.visits) + '</div></div>' +
       '</div>';
 
+    h += mailSec(d.mail);
     h += sec('המסע של הגולש', 'כמה ביקורים הגיעו לכל שלב');
     h += '<div class="grid">' + card('מכניסה ועד ליד', '', funnel([
       ['נכנסו לאתר', d.visits],
