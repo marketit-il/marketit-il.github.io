@@ -69,6 +69,9 @@
   .chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px; } .chips button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 13px; font:inherit; font-weight:700; font-size:14px; cursor:pointer; color:var(--muted); } .chips button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
   .tag { display:inline-block; font-size:12px; font-weight:800; border-radius:999px; padding:2px 9px; white-space:nowrap; } .tag.c { background:#DCF3E2; color:#137A43; } .tag.new { background:var(--brand-soft); color:var(--brand); }
   .ok { color:#1FAA59; font-weight:800; } .no { color:#B0B4BE; } .card .scroll { overflow-x:auto; } .step .fill.wa { background:#25D366; }
+  .tabs { display:flex; gap:6px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:5px; margin-bottom:18px; }
+  .tabs button { flex:1; border:0; background:none; font:inherit; font-weight:800; font-size:16px; padding:12px; border-radius:10px; cursor:pointer; color:var(--muted); }
+  .tabs button[aria-pressed="true"] { background:var(--ink); color:#fff; }
   .foot { margin-top:22px; font-size:12px; color:var(--muted); text-align:center; }
   @media (max-width:560px) { .step { grid-template-columns:110px 1fr 44px; } .tile .n { font-size:26px; } }
 </style>
@@ -128,7 +131,14 @@
       return '<div class="step"><span>' + s[0] + (i ? '<span class="pc">' + pct(s[1], steps[0][1]) + ' מהנכנסים</span>' : '') + '</span><span class="track"><span class="fill" style="width:' + Math.min(100, s[1] / top * 100) + '%"></span></span><span class="v">' + fmt(s[1]) + '</span></div>';
     }).join('') + '</div>';
   }
-  var MAIL = null, camp = 0;
+  var MAIL = null, camp = 0, TAB = 'site';
+  try { TAB = localStorage.getItem('mit-tab') || 'site'; } catch (e) {}
+  function showTab() {
+    ['site', 'mail'].forEach(function (t) { var el = document.getElementById('tab-' + t); if (el) el.style.display = t === TAB ? '' : 'none'; });
+    document.querySelectorAll('.tabs button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.tab === TAB ? 'true' : 'false'); });
+    var rg = document.querySelector('.ranges'); if (rg) rg.style.visibility = TAB === 'mail' ? 'hidden' : '';
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('[data-tab]'); if (b) { TAB = b.dataset.tab; try { localStorage.setItem('mit-tab', TAB); } catch (x) {} showTab(); } });
   function campHtml() {
     var C = MAIL.campaigns || [];
     if (!C.length) return '<div class="card wide"><div class="empty">עוד אין נתונים בלשונית "דיוור". מדביקים שם: קמפיין | שם | ארגון | טלפון | תשובה.</div></div>';
@@ -149,7 +159,7 @@
   function mailSec(m) {
     if (!m) return '';
     MAIL = m; var L = m.leads || [];
-    var h = sec('📣 קמפיינים', 'מהלשונית "דיוור" בגיליון') + '<div id="camp">' + campHtml() + '</div>';
+    var h = sec('📣 קמפיינים', 'מהלשונית "דיוור" בגיליון').replace('<div class="sec"', '<div class="sec" style="margin-top:0"') + '<div id="camp">' + campHtml() + '</div>';
     h += sec('📝 לידים מהאתר', 'מהחדש לישן') + '<div class="grid">' + card('כל מי שהשאיר פרטים', 'אם הטלפון נמצא בלשונית "דיוור", מופיע שם הקמפיין', L.length ? '<div class="scroll"><table><tr><th>תאריך ושעה</th><th>שם</th><th>ארגון</th><th>טלפון</th><th>מייל</th><th>מה עניין אותו</th><th>נציגה</th><th>קמפיין</th></tr>' +
       L.map(function (x) { return '<tr><td>' + esc(x.when) + '</td><td><b>' + esc(x.name) + '</b></td><td>' + esc(x.org) + '</td><td>' + esc(x.phone) + '</td><td>' + esc(x.mail) + '</td><td>' + esc(x.sol) + '</td><td>' + esc(x.rep) + '</td><td>' + (x.camp ? '<span class="tag c">' + esc(x.camp) + '</span>' : '<span class="tag new">ליד חדש</span>') + '</td></tr>'; }).join('') + '</table></div>' : '<div class="empty">עוד אין לידים</div>', true) + '</div>';
     return h;
@@ -169,7 +179,6 @@
       '<div class="tile hl"><div class="n">' + fmt(d.leads) + '</div><div class="l">לידים</div><div class="s">יחס המרה ' + pct(d.leads, d.visits) + '</div></div>' +
       '</div>';
 
-    h += mailSec(d.mail);
     h += sec('המסע של הגולש', 'כמה ביקורים הגיעו לכל שלב');
     h += '<div class="grid">' + card('מכניסה ועד ליד', '', funnel([
       ['נכנסו לאתר', d.visits],
@@ -216,7 +225,9 @@
     h += card('שיתופים', fmt(d.shareTotal) + ' בסך הכל', bars(d.shares));
     h += card('הוסיפו לטלפון', 'לחיצות על "הצמדה למסך הבית"', '<div class="tile" style="border:0;padding:0"><div class="n">' + fmt(d.pin || 0) + '</div></div>');
     h += '</div>';
-    app.innerHTML = h;
+    var M = d.mail ? mailSec(d.mail) : '<div class="msg">דשבורד הדיוור יופיע אחרי עדכון הסקריפט לגרסה 10.</div>';
+    app.innerHTML = '<div class="tabs"><button data-tab="site">🌐 דשבורד אתר</button><button data-tab="mail">📣 דשבורד דיוור</button></div><div id="tab-site">' + h + '</div><div id="tab-mail">' + M + '</div>';
+    showTab();
 
     var ch = document.getElementById('chart');
     if (ch) {
